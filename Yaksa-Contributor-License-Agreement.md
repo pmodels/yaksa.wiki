@@ -45,8 +45,6 @@ modification, are permitted provided that the following conditions are met:
 1. Neither the names of UChicago Argonne, LLC or the Department of Energy nor
    the names of its contributors may be used to endorse or promote products
    derived from this software without specific prior written permission.
-1. The software and the end-user documentation included with the
-   redistribution, if any, must include the following acknowledgment:
 
 
 ********************************************************************************
