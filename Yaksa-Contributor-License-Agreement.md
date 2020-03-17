@@ -26,7 +26,7 @@ You accept and agree to the following terms and conditions for the Contributions
 1. You agree to notify Argonne of any facts or circumstances of which you become aware that would make these representations inaccurate in any respect.
 
 
-## Yaksa Open Source License (based on BSD License 2.0 or the "3-clause" BSD License)
+## Yaksa Open Source License (based on [BSD License 2.0 or the "3-clause" BSD License](https://en.wikipedia.org/wiki/BSD_licenses#3-clause_license_(%22BSD_License_2.0%22,_%22Revised_BSD_License%22,_%22New_BSD_License%22,_or_%22Modified_BSD_License%22)))
 
                    Copyright (C) 2020, UChicago Argonne, LLC
                              All Rights Reserved
