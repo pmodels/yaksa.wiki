@@ -9,12 +9,11 @@ Yaksa follows the Linux kernel in its signed-off-by process, as described in Sec
 
 Proposed contributions failing to include the "Signed-off-by:" certification will not be accepted into any Yaksa code repository.  The community reserves the right to revert any commit inadvertently made without the required certification.
 
-# Yaksa Open Source License
 
-                   Copyright <C2><A9> 2016, UChicago Argonne, LLC
+## Yaksa Open Source License
 
+                   Copyright (C) 2020, UChicago Argonne, LLC
                              All Rights Reserved
-
                              OPEN SOURCE LICENSE
 
 Redistribution and use in source and binary forms, with or without
@@ -24,20 +23,14 @@ modification, are permitted provided that the following conditions are met:
    list of conditions and the following disclaimer.  Software changes,
    modifications, or derivative works, should be noted with comments and the
    author and organization's name.
-
-2. Redistributions in binary form must reproduce the above copyright notice,
+1. Redistributions in binary form must reproduce the above copyright notice,
    this list of conditions and the following disclaimer in the documentation
    and/or other materials provided with the distribution.
-
-3. Neither the names of UChicago Argonne, LLC or the Department of Energy nor
+1. Neither the names of UChicago Argonne, LLC or the Department of Energy nor
    the names of its contributors may be used to endorse or promote products
    derived from this software without specific prior written permission.
-
-4. The software and the end-user documentation included with the
+1. The software and the end-user documentation included with the
    redistribution, if any, must include the following acknowledgment:
-
-   "This product includes software produced by UChicago Argonne, LLC under
-   Contract No. DE-AC02-06CH11357 with the Department of Energy."
 
 
 ********************************************************************************
