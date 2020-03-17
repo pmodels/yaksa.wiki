@@ -26,26 +26,17 @@ You accept and agree to the following terms and conditions for the Contributions
 1. You agree to notify Argonne of any facts or circumstances of which you become aware that would make these representations inaccurate in any respect.
 
 
-## Yaksa Open Source License
+## Yaksa Open Source License (based on BSD License 2.0 or the "3-clause" BSD License)
 
                    Copyright (C) 2020, UChicago Argonne, LLC
                              All Rights Reserved
                              OPEN SOURCE LICENSE
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.  Software changes,
-   modifications, or derivative works, should be noted with comments and the
-   author and organization's name.
-1. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
-1. Neither the names of UChicago Argonne, LLC or the Department of Energy nor
-   the names of its contributors may be used to endorse or promote products
-   derived from this software without specific prior written permission.
-
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+1. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+1. Neither the name of UChicago Argonne, LLC or the Department of Energy nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 ********************************************************************************
                                   DISCLAIMER
