@@ -1,5 +1,5 @@
 ### Developer Documentation
-* [Contributing to Yaksa](https://github.com/pmodels/yaksa/wiki/Getting-and-Building)
+* [Contributing to Yaksa](https://github.com/pmodels/yaksa/wiki/Yaksa-Contributor-License-Agreement)
 * [Getting and Building](https://github.com/pmodels/yaksa/wiki/Getting-and-Building)
 * [Coding Standards](https://github.com/pmodels/yaksa/wiki/Coding-Standards)
 * [Code Documentation](https://github.com/pmodels/yaksa/wiki/Code-Documentation)
