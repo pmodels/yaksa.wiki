@@ -18,7 +18,7 @@ This page describes the APIs provided by Yaksa to create datatypes. Similarly to
 # API
 ## yaksa_create_contig()
 ```c
-yaksa_create_contig(int count, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_contig(int count, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 * Creates a contig layout.
@@ -32,50 +32,79 @@ yaksa_create_contig(int count, yaksa_type_t oldtype, yaksa_type_t *newtype)
 
 ## yaksa_create_dup()
 ```c
-yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+
+* Create a copy of the old datatype
+* Parameters
+  * [in] `oldtype`: base datatype being dup'ed
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_resized()
 ```c
-yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent, yaksa_type_t *newtype)
+int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent, yaksa_type_t *newtype)
 ```
+
+* Create a resized layout with updated lower bound and extent
+* Parameters
+  * [in] `oldtype`: base datatype forming each element in new type
+  * [in] `lb`: new lower bound to use
+  * [in] `extent`: new extent to use
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_vector()
 ```c
-yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+
+* Create a vector layout
+* Parameters
+  * [in] `count`: number of blocks in the vector
+  * [in] `blocklength`: length of each block
+  * [in] `stride`: increment from the start of one block to another (represented in terms of the count of `oldtype`)
+  * [in] `oldtype`: base datatype forming each element in new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_hvector()
 ```c
-yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_indexed_block()
 ```c
-yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_hindexed_block()
 ```c
-yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_indexed()
 ```c
-yaksa_create_indexed(int count, const int array_of_blocklengths, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_indexed(int count, const int array_of_blocklengths, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_hindexed()
 ```c
-yaksa_create_hindexed(int count, const int array_of_blocklengths, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hindexed(int count, const int array_of_blocklengths, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_struct()
 ```c
-yaksa_create_struct(int count, const int *array_of_blocklength, const intptr_t *array_of_displacements, const yaksa_type_t *array_of_types, yaksa_type_t *newtype)
+int yaksa_create_struct(int count, const int *array_of_blocklength, const intptr_t *array_of_displacements, const yaksa_type_t *array_of_types, yaksa_type_t *newtype)
 ```
 
 ## yaksa_create_subarray()
 ```c
-yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, const int *array_of_starts, yaksa_subarray_order_e order, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, const int *array_of_starts, yaksa_subarray_order_e order, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
