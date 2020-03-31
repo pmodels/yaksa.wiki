@@ -21,7 +21,7 @@ This page describes the APIs provided by Yaksa to create datatypes. Similarly to
 * YAKSA_TYPE__INT32 :  equivalent to MPI_INT32_T
 * YAKSA_TYPE__UINT16:  equivalent to MPI_UINT16_T
 * YAKSA_TYPE__UINT32:  equivalent to MPI_UINT32_T
-* YAKSA_TYPE__FLOAT :  equivalent to MPI_FLOAD
+* YAKSA_TYPE__FLOAT :  equivalent to MPI_FLOAT
 * YAKSA_TYPE__DOUBLE:  equivalent to MPI_DOUBLE
 * ...
 ```
@@ -62,7 +62,7 @@ The following interface is used to create a new datatype starting from an existi
 yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
-The newly created datatype is an exact copy of `oldtype` (i.e. it describes the same data layout) and can be used independently.
+The interface takes an `oldtype` argument and returns a `newtype` argument pointing the the newly constructed type. This is an exact copy of `oldtype` (i.e. it describes the same data layout) and can be used independently.
 
 # Resized
 
