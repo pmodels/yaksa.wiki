@@ -217,6 +217,8 @@ int yaksa_create_subarray(int ndims, const int *array_of_sizes,
   * On error, a non-zero error code is returned.
 
 # Examples
+This section provides practical examples on how to create new data layouts using Yaksa APIs described in previous section. Simple examples are provided for each API separately but at the end of the section we also provide some more practical real use case in which multiple APIs might be used to create the desired layout.
+
 ## Vector Layout
 ## Hvector Layout
 ## Indexed Block Layout
