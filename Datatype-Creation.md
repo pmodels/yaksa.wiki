@@ -14,7 +14,6 @@
   * [yaksa_free](#yaksa_free)
 * [Examples](#examples)
   * [Contig Layout](#contig-layout)
-  * [Resized Layout](#resized-layout)
   * [Dup Layout](#dup-layout)
   * [Vector Layout](#vector-layout)
   * [Hvector Layout](#hvector-layout)
@@ -24,6 +23,7 @@
   * [Hindexed Layout](#hindexed-layout)
   * [Struct Layout](#struct-layout)
   * [Subarray Layout](#subarray-layout)
+  * [Resized Layout](#resized-layout)
 
 # Overview
 This page describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct arbitrarily complex data layout representations using Yaksa derived datatypes.
@@ -233,13 +233,7 @@ int yaksa_free(yaksa_type_t type)
 This section provides practical examples on how to create new data layouts using Yaksa APIs described in previous section. Simple examples are provided for each API separately but at the end of the section we also provide some more practical real use case in which multiple APIs might be used to create the desired layout.
 
 ## Contig Layout
-
-## Resized Layout
-
-## Dup Layout
-
-## Vector Layout
-The following example code showcases how to use the `yaksa_create_vector` API to create a new vector layout.
+The following example showcases use the `yaksa_create_vector` API to create a new contig layout.
 
 ```c
 #include <yaksa.h>
@@ -247,7 +241,36 @@ The following example code showcases how to use the `yaksa_create_vector` API to
 int main()
 {
     int rc = YAKSA_SUCCESS;
+    yaksa_type_t contig;
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_contig(4, YAKSA_TYPE__INT, &contig);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(contig);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+The code snippet creates a new contig layout containing 4 signed integer elements.
+
+## Dup Layout
+
+## Vector Layout
+The following example showcases use the `yaksa_create_vector` API to create a new vector layout.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc = YAKSA_SUCCESS;
+    yaksa_type_t contig;
     yaksa_type_t vector;
+    yaksa_type_t vector_contig;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -255,14 +278,22 @@ int main()
     rc = yaksa_create_vector(4, 2, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(&vector);
+    rc = yaksa_create_contig(2, YAKSA_TYPE__INT, &contig);
+    assert(rc == YAKSA_SUCCESS);
+
+    rc = yaksa_create_vector(4, 1, 4, contig, &vector_contig);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(vector);
+    yaksa_free(contig);
+    yaksa_free(vector_contig);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The code snippet creates a new vector layout containing 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of consecutive blocks of 8 signed integers.
+The created vector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 8 signed integers. There are different ways of creating this layout. In the code we show two: The first creates the `vector` type, the second creates `vector_contig`. In this case the vector is constructed starting from a contig type (`contig`) containing 2 signed integers.
 
 ## Hvector Layout
 
@@ -277,3 +308,5 @@ The code snippet creates a new vector layout containing 4 blocks, each made of 2
 ## Struct Layout
 
 ## Subarray Layout
+
+## Resized Layout
