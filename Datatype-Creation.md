@@ -125,17 +125,63 @@ int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *arra
 int yaksa_create_indexed(int count, const int array_of_blocklengths, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
+* Create an indexed layout
+* Parameters
+  * [in] `count`: number of blocks int he new type
+  * [in] `array_of_blocklengths`: array of lengths of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in terms of the count of `oldtype`)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
 ## yaksa_create_hindexed()
 ```c
 int yaksa_create_hindexed(int count, const int array_of_blocklengths, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
+* Create an hindexed layout
+* Parameters
+  * [in] `count`: number of blocks int he new type
+  * [in] `array_of_blocklengths`: array of lengths of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
 ## yaksa_create_struct()
 ```c
-int yaksa_create_struct(int count, const int *array_of_blocklength, const intptr_t *array_of_displacements, const yaksa_type_t *array_of_types, yaksa_type_t *newtype)
+int yaksa_create_struct(int count, const int *array_of_blocklengths, const intptr_t *array_of_displacements, const yaksa_type_t *array_of_types, yaksa_type_t *newtype)
 ```
+
+* Create a struct layout
+* Parameters
+  * [in] `count`: number of blocks in the new type
+  * [in] `array_of_blocklengths`: array of lengths of each block
+  * [in] `array_of_displacements`: starting offset to each block
+  * [in] `array_of_types`: array of base datatypes forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_subarray()
 ```c
 int yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, const int *array_of_starts, yaksa_subarray_order_e order, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+
+* Create a subarray layout
+* Parameters
+  * [in] `ndims`: number of dimensions in the array
+  * [in] `array_of_sizes`: dimension sizes of the entire array
+  * [in] `array_of_subsizes`: dimension sizes of the subarray
+  * [in] `array_of_starts`: start location ("corner representing the start") of the subarray
+  * [in] `order`: data layout order (C or Fortran)
+  * [in] `oldtype`: base datatype forming each element of the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
