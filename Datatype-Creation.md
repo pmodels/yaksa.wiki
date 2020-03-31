@@ -78,16 +78,47 @@ int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t old
 ```c
 int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+* Create a hvector layout
+* Parameters
+  * [in] `count`: number of blocks in the vector
+  * [in] `blocklength`: length of each block
+  * [in] `stride`: increment from the start of one block to another (represented in bytes)
+  * [in] `oldtype`: base datatype forming each element in new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_indexed_block()
 ```c
 int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
+* Create a block-indexed layout
+* Parameters
+  * [in] `count`: number of blocks in the new type
+  * [in] `blocklength`: length of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in terms of the count of `oldtype`)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
 ## yaksa_create_hindexed_block()
 ```c
 int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+* Create a block-hindexed layout
+* Parameters
+  * [in] `count`: number of blocks in the new type
+  * [in] `blocklength`: length of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
 
 ## yaksa_create_indexed()
 ```c
