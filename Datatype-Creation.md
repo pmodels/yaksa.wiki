@@ -11,6 +11,18 @@
   * [yaksa_create_hindexed](#yaksa_create_hindexed)
   * [yaksa_create_struct](#yaksa_create_struct)
   * [yaksa_create_subarray](#yaksa_create_subarray) 
+* [Examples](#examples)
+  * [Vector Layout](#vector-layout)
+  * [Hvector Layout](#hvector-layout)
+  * [Indexed Block Layout](#indexed-block-layout)
+  * [Hindexed Block Layout](#hindexed-block-layout)
+  * [Indexed Layout](#indexed-layout)
+  * [Hindexed Layout](#hindexed-layout)
+  * [Struct Layout](#struct-layout)
+  * [Subarray Layout](#subarray-layout)
+  * [Contig Layout](#contig-layout)
+  * [Resized Layout](#resized-layout)
+  * [Dup Layout](#dup-layout)
 
 # Overview
 This page describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct arbitrarily complex data layout representations using Yaksa derived datatypes.
@@ -203,3 +215,16 @@ int yaksa_create_subarray(int ndims, const int *array_of_sizes,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+# Examples
+## Vector Layout
+## Hvector Layout
+## Indexed Block Layout
+## Hindexed Block Layout
+## Indexed Layout
+## Hindexed Layout
+## Struct Layout
+## Subarray Layout
+## Contig Layout
+## Resized Layout
+## Dup Layout
