@@ -14,12 +14,8 @@
   * [yaksa_free](#yaksa_free)
 * [Examples](#examples)
   * [Contig Layout](#contig-layout)
-  * [Dup Layout](#dup-layout)
-  * [Vector Layout](#vector-layout)
   * [Hvector Layout](#hvector-layout)
-  * [Indexed Block Layout](#indexed-block-layout)
   * [Hindexed Block Layout](#hindexed-block-layout)
-  * [Indexed Layout](#indexed-layout)
   * [Hindexed Layout](#hindexed-layout)
   * [Struct Layout](#struct-layout)
   * [Subarray Layout](#subarray-layout)
@@ -230,7 +226,7 @@ int yaksa_free(yaksa_type_t type)
   * On error, a non-zero error code is returned.
 
 # Examples
-This section provides practical examples on how to create new data layouts using Yaksa APIs described in previous section. Simple examples are provided for each API separately but at the end of the section we also provide some more practical real use case in which multiple APIs might be used to create the desired layout.
+This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts.
 
 ## Contig Layout
 The following example showcases use the `yaksa_create_vector` API to create a new contig layout.
@@ -257,10 +253,8 @@ int main()
 ```
 The code snippet creates a new contig layout containing 4 signed integer elements.
 
-## Dup Layout
-
-## Vector Layout
-The following example showcases use the `yaksa_create_vector` API to create a new vector layout.
+## Hvector Layout
+The following example showcases use the `yaksa_create_hvector` API to create a new hvector layout.
 
 ```c
 #include <yaksa.h>
@@ -268,40 +262,24 @@ The following example showcases use the `yaksa_create_vector` API to create a ne
 int main()
 {
     int rc = YAKSA_SUCCESS;
-    yaksa_type_t contig;
-    yaksa_type_t vector;
-    yaksa_type_t vector_contig;
+    yaksa_type_t hvector;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_vector(4, 2, 8, YAKSA_TYPE__INT, &vector);
+    rc = yaksa_create_hvector(4, 2, sizeof(int) * 8, YAKSA_TYPE__INT, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
-    rc = yaksa_create_contig(2, YAKSA_TYPE__INT, &contig);
-    assert(rc == YAKSA_SUCCESS);
-
-    rc = yaksa_create_vector(4, 1, 4, contig, &vector_contig);
-    assert(rc == YAKSA_SUCCESS);
-
-    yaksa_free(vector);
-    yaksa_free(contig);
-    yaksa_free(vector_contig);
+    yaksa_free(hvector);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The created vector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 8 signed integers. There are different ways of creating this layout. In the code we show two: The first creates the `vector` type, the second creates `vector_contig`. In this case the vector is constructed starting from a contig type (`contig`) containing 2 signed integers.
-
-## Hvector Layout
-
-## Indexed Block Layout
+The created hvector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 8 signed integers (or 32 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of elements (i.e. 8).
 
 ## Hindexed Block Layout
-
-## Indexed Layout
 
 ## Hindexed Layout
 
