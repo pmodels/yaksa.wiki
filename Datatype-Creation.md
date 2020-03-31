@@ -229,7 +229,7 @@ int yaksa_free(yaksa_type_t type)
 This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts.
 
 ## Contig Layout
-The following example showcases use the `yaksa_create_vector` API to create a new contig layout.
+The following example showcases the use `yaksa_create_contig` API to create a new contig layout.
 
 ```c
 #include <yaksa.h>
@@ -254,7 +254,7 @@ int main()
 The code snippet creates a new contig layout containing 4 signed integer elements.
 
 ## Hvector Layout
-The following example showcases use the `yaksa_create_hvector` API to create a new hvector layout.
+The following example showcases the use `yaksa_create_hvector` API to create a new hvector layout.
 
 ```c
 #include <yaksa.h>
@@ -267,7 +267,7 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hvector(4, 2, sizeof(int) * 8, YAKSA_TYPE__INT, &hvector);
+    rc = yaksa_create_hvector(4, 2, sizeof(int) * 4, YAKSA_TYPE__INT, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hvector);
@@ -277,9 +277,36 @@ int main()
 }
 ```
 
-The created hvector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 8 signed integers (or 32 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of elements (i.e. 8).
+The created hvector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 4 signed integers (or 16 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of signed integer elements (i.e. 4).
 
 ## Hindexed Block Layout
+The following example showcases the use `yaksa_create_hindexed_block` API to create a new hindexed block layout.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc = YAKSA_SUCCESS;
+    yaksa_type_t hindx_block;
+    intptr_t array_of_dispacements[4] = {
+        0, sizeof(int) * 5, sizeof(int) * 8, sizeof(int) * 12};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_hindexed_block(4, 2, array_of_displacements, YAKSA_TYPE__INT,
+                                     &hindx_block);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(hindx_block);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The created hindexed block layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of, respectively, 0, 20, 32, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed_block` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 8, and 12).
 
 ## Hindexed Layout
 
