@@ -21,6 +21,15 @@ This page describes the APIs provided by Yaksa to create datatypes. Similarly to
 yaksa_create_contig(int count, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
+* Creates a contig layout.
+* Parameters
+  * [in] `count`: number of elements of the old type
+  * [in] `oldtype`: base datatype forming each element in the contig
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
 ## yaksa_create_dup()
 ```c
 yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
