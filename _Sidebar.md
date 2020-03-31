@@ -4,3 +4,6 @@
 * [Coding Standards](https://github.com/pmodels/yaksa/wiki/Coding-Standards)
 * [Code Documentation](https://github.com/pmodels/yaksa/wiki/Code-Documentation)
 * [Debugging](https://github.com/pmodels/yaksa/wiki/Debugging)
+
+### YAKSA Specification
+* [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
