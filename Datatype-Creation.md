@@ -2,6 +2,14 @@
 * [Contiguous Datatypes](#contiguous)
 * [Duplicated Datatypes](#duplicated)
 * [Resized Datatypes](#resized)
+* [Vector Datatypes](#vector)
+* [Hvector Datatypes](#hvector)
+* [Block Indexed Datatypes](#block-indexed)
+* [Block Hindexed Datatypes](#block-hindexed)
+* [Indexed Datatypes](#indexed)
+* [Hindexed Datatypes](#hindexed)
+* [Struct Datatypes](#struct)
+* [Subarray Datatypes](#subarray)
 
 # Overview
 This page describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct more complex data layout representations for user buffers. A list of some of these native datatypes follows:
@@ -57,3 +65,19 @@ yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
 The newly created datatype is an exact copy of `oldtype` (i.e. it describes the same data layout) and can be used independently.
 
 # Resized
+
+# Vector
+
+# Hvector
+
+# Block Indexed
+
+# Block Hindexed
+
+# Indexed
+
+# Hindexed
+
+# Struct
+
+# Subarray
