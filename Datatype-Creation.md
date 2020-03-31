@@ -78,8 +78,8 @@ int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t old
 
 ## yaksa_create_hvector()
 ```c
-int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype,
-                         yaksa_type_t *newtype)
+int yaksa_create_hvector(int count, int blocklength, intptr_t stride, 
+                         yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 * Create a hvector layout
 * Parameters
@@ -94,7 +94,8 @@ int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type
 
 ## yaksa_create_indexed_block()
 ```c
-int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements,
+int yaksa_create_indexed_block(int count, int blocklength, 
+                               const int *array_of_displacements,
                                yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
@@ -111,7 +112,8 @@ int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_d
 
 ## yaksa_create_hindexed_block()
 ```c
-int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, 
+int yaksa_create_hindexed_block(int count, int blocklength, 
+                                const intptr_t *array_of_displacements, 
                                 yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 * Create a block-hindexed layout
@@ -182,8 +184,10 @@ int yaksa_create_struct(int count, const int *array_of_blocklengths,
 
 ## yaksa_create_subarray()
 ```c
-int yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, 
-                          const int *array_of_starts, yaksa_subarray_order_e order, 
+int yaksa_create_subarray(int ndims, const int *array_of_sizes, 
+                          const int *array_of_subsizes, 
+                          const int *array_of_starts,
+                          yaksa_subarray_order_e order, 
                           yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
