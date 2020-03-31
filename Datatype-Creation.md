@@ -45,7 +45,8 @@ int yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
 
 ## yaksa_create_resized()
 ```c
-int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent, yaksa_type_t *newtype)
+int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent,
+                         yaksa_type_t *newtype)
 ```
 
 * Create a resized layout with updated lower bound and extent
@@ -60,7 +61,8 @@ int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent, ya
 
 ## yaksa_create_vector()
 ```c
-int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype,
+                        yaksa_type_t *newtype)
 ```
 
 * Create a vector layout
@@ -76,7 +78,8 @@ int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t old
 
 ## yaksa_create_hvector()
 ```c
-int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype,
+                         yaksa_type_t *newtype)
 ```
 * Create a hvector layout
 * Parameters
@@ -91,7 +94,8 @@ int yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type
 
 ## yaksa_create_indexed_block()
 ```c
-int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_displacements,
+                               yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 * Create a block-indexed layout
@@ -107,7 +111,8 @@ int yaksa_create_indexed_block(int count, int blocklength, const int *array_of_d
 
 ## yaksa_create_hindexed_block()
 ```c
-int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *array_of_displacements, 
+                                yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 * Create a block-hindexed layout
 * Parameters
@@ -122,7 +127,9 @@ int yaksa_create_hindexed_block(int count, int blocklength, const intptr_t *arra
 
 ## yaksa_create_indexed()
 ```c
-int yaksa_create_indexed(int count, const int array_of_blocklengths, const int *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_indexed(int count, const int array_of_blocklengths, 
+                         const int *array_of_displacements, yaksa_type_t oldtype, 
+                         yaksa_type_t *newtype)
 ```
 
 * Create an indexed layout
@@ -138,7 +145,9 @@ int yaksa_create_indexed(int count, const int array_of_blocklengths, const int *
 
 ## yaksa_create_hindexed()
 ```c
-int yaksa_create_hindexed(int count, const int array_of_blocklengths, const intptr_t *array_of_displacements, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_hindexed(int count, const int array_of_blocklengths, 
+                          const intptr_t *array_of_displacements, 
+                          yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 * Create an hindexed layout
@@ -154,7 +163,10 @@ int yaksa_create_hindexed(int count, const int array_of_blocklengths, const intp
 
 ## yaksa_create_struct()
 ```c
-int yaksa_create_struct(int count, const int *array_of_blocklengths, const intptr_t *array_of_displacements, const yaksa_type_t *array_of_types, yaksa_type_t *newtype)
+int yaksa_create_struct(int count, const int *array_of_blocklengths, 
+                        const intptr_t *array_of_displacements, 
+                        const yaksa_type_t *array_of_types, 
+                        yaksa_type_t *newtype)
 ```
 
 * Create a struct layout
@@ -170,7 +182,9 @@ int yaksa_create_struct(int count, const int *array_of_blocklengths, const intpt
 
 ## yaksa_create_subarray()
 ```c
-int yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, const int *array_of_starts, yaksa_subarray_order_e order, yaksa_type_t oldtype, yaksa_type_t *newtype)
+int yaksa_create_subarray(int ndims, const int *array_of_sizes, const int *array_of_subsizes, 
+                          const int *array_of_starts, yaksa_subarray_order_e order, 
+                          yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
 * Create a subarray layout
