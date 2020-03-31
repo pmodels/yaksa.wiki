@@ -65,7 +65,7 @@ yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
 The interface takes an `oldtype` argument and returns a `newtype` argument pointing the the newly constructed type. This is an exact copy of `oldtype` (i.e. it describes the same data layout) and can be used independently.
 
 # Resized
-The following interface is used to create a Hvector datatype with Yaksa:
+The following interface is used to create a resized datatype with Yaksa:
 
 ```
 yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent, yaksa_type_t *newtype)
@@ -78,12 +78,17 @@ The following interface is used to create a vector datatype with Yaksa:
 yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
 
+The interfaces takes a `count` argument representing the number of blocks in the vector, a `blocklength` argument representing the length of each block, a `stride` argument representing the distance (in `oldtype` units) between the starts of two consecutive blocks, a `oldtype` argument representing the type of each element in the buffer, and returns a `newtype` argument pointing to the newly constructed type.
+
 # Hvector
-The following interface is used to create a resized datatype with Yaksa:
+The following interface is used to create an hvector datatype with Yaksa:
 
 ```
 yaksa_create_hvector(int count, int blocklength, intptr_t stride, yaksa_type_t oldtype, yaksa_type_t *newtype)
 ```
+
+The interfaces takes a `count` argument representing the number of blocks in the vector, a `blocklength` argument representing the length of each block, a `stride` argument representing the distance (in bytes) between the starts of two consecutive blocks, a `oldtype` argument representing the type of each element in the buffer, and returns a `newtype` argument pointing to the newly constructed type.
+
 
 # Block Indexed
 The following interface is used to create a block indexed datatype with Yaksa:
