@@ -326,10 +326,8 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed(4, array_of_blocklengths, 
-                               array_of_displacements, 
-                               YAKSA_TYPE__INT,
-                               &hindexed);
+    rc = yaksa_create_hindexed(4, array_of_blocklengths, array_of_displacements, 
+                               YAKSA_TYPE__INT, &hindexed);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hindexed);
@@ -342,6 +340,49 @@ int main()
 The created hindexed layout contains 4 blocks, each with, respectively, 3, 2, 1 and 2 signed integer elements, and with a distance from the first elements in the buffer of, respectively, 0, 20, 36, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 9, and 12).
 
 ## Struct Layout
+The following example showcases the use `yaksa_create_struct` API to create a new struct layout.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc = YAKSA_SUCCESS;
+    yaksa_type_t str;
+    yaksa_type_t array_of_types[4] = {
+        YAKSA_TYPE__INT16, YAKSA_TYPE__INT, YAKSA_TYPE__LONG, YAKSA_TYPE__LONG_DOUBLE};
+    int array_of_blocklengths[4] = {
+        6, 3, 2, 1};
+    intptr_t array_of_dispacements[4] = {
+        0,
+        (sizeof(int16_t) * 6),
+        (sizeof(int16_t) * 6) + (sizeof(int) * 3),
+        (sizeof(int16_t) * 6) + (sizeof(int) * 3) + (sizeof(long) * 2)};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_struct(4, array_of_blocklengths, array_of_displacements, 
+                             array_of_types, &str);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(str);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The created struct layout describes to the following C structure
+
+```c
+struct {
+    int16_t     a[6];
+    int         b[3];
+    long        c[2];
+    long double d;
+}
+```
 
 ## Subarray Layout
 
