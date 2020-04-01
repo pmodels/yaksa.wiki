@@ -5,5 +5,5 @@
 * [Code Documentation](https://github.com/pmodels/yaksa/wiki/Code-Documentation)
 * [Debugging](https://github.com/pmodels/yaksa/wiki/Debugging)
 
-### YAKSA Specification
+### User Documentation
 * [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
