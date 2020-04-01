@@ -18,7 +18,6 @@
   * [Hindexed Block Layout](#hindexed-block-layout)
   * [Hindexed Layout](#hindexed-layout)
   * [Struct Layout](#struct-layout)
-  * [Subarray Layout](#subarray-layout)
   * [Resized Layout](#resized-layout)
 
 # Overview
@@ -384,8 +383,6 @@ struct {
 }
 ```
 
-## Subarray Layout
-
 ## Resized Layout
 The resized layout is useful in cases in which the ordering of blocks within the buffer needs to be changed, for example when these are processed by a pack or unpack function. So far all the `yaksa_create_xxx` interfaces that have been discussed create layouts in which datatype elements are ordered by offset (either increasing or decreasing).
 
@@ -450,4 +447,13 @@ col-major = [1 ----> 5-----> 9 -------> 13 ---------+  vector_resized[0]
            +----------------------------------------+
            |
            +-----> 4 ----> 8 ------> 12 -------> 16]   vector_resized[3]      
+```
+
+Passing the `col_maj` layout to the Yaksa pack function, along with the original matrix, would produce the following matrix.
+
+```c
+1  5  9  13
+2  6 10  14
+3  7 11  15
+4  8 12  16
 ```
