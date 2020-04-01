@@ -306,9 +306,40 @@ int main()
 }
 ```
 
-The created hindexed block layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of, respectively, 0, 20, 32, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed_block` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 8, and 12).
+The created hindexed block layout contains 4 blocks, each made of 2 signed integer elements and with a distance from the first elements in the buffer of, respectively, 0, 20, 32, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed_block` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 8, and 12).
 
 ## Hindexed Layout
+The following example showcases the use `yaksa_create_hindexed` API to create a new hindexed layout.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc = YAKSA_SUCCESS;
+    yaksa_type_t hindexed;
+    int array_of_blocklengths[4] = {
+        3, 2, 1, 2};
+    intptr_t array_of_dispacements[4] = {
+        0, sizeof(int) * 5, sizeof(int) * 9, sizeof(int) * 12};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_hindexed(4, array_of_blocklengths, 
+                               array_of_displacements, 
+                               YAKSA_TYPE__INT,
+                               &hindexed);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(hindexed);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The created hindexed layout contains 4 blocks, each with, respectively, 3, 2, 1 and 2 signed integer elements, and with a distance from the first elements in the buffer of, respectively, 0, 20, 36, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 9, and 12).
 
 ## Struct Layout
 
