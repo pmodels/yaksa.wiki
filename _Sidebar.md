@@ -9,3 +9,4 @@
 * [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
 * [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
 * [I/O Vector](https://github.com/pmodels/yaksa/wiki/IOVEC)
+* [Flatten and Unflatten](https://github.com/pmodels/yaksa/wiki/Flatten)
