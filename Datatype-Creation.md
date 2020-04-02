@@ -384,7 +384,7 @@ struct {
 ```
 
 ## Resized Layout
-The resized layout is useful in cases in which the ordering of blocks among datatype elements within the buffer needs to be changed, for example when these are processed by a pack or unpack function. So far all the `yaksa_create_xxx` interfaces that have been discussed create layouts in which datatype elements are ordered by offset (either increasing or decreasing), that is, all blocks in a datatype element either follow or precede the blocks of the previous datatype element.
+The resized layout is useful in cases in which the ordering of blocks among datatype elements needs to be changed, for example when these are processed by a pack or unpack function. So far all the `yaksa_create_xxx` interfaces that have been discussed create layouts in which datatype elements are ordered by offset (either increasing or decreasing), that is, if `b[i][j]` is the `j-th` block of datatype element `i` and `displ(b[i][j])` is the displacement of the block in the final layout then `displ(b[i][j]) < displ(b[k][l])` for each pair `(j,l)` and `i < k` (increasing offset).
 
 One example in which `yaksa_create_resized` can be used is to change the layout of a square matrix from, say, row-major to column-major order. Consider the following square matrix as an example. 
 
@@ -419,9 +419,9 @@ yaksa_create_contig(4, vector_resized, &col_maj);
 
 In Yaksa the datatype lower bound (lb) and extent define the position of the first element of the layout inside the user buffer and how many bytes this covers from beginning to end (including holes), respectively. `lb` and `extent` can be manipulated using `yaksa_create_resized`. The `vector` layout in the previous code, for example, has `lb = 0` and `extent = 52` (multiply the number of bytes in the `stride` by `count` and subtract the "hole" bytes at the end of the layout, i.e. 12).
 
-Without resizing the datatype's extent, the `col_maj` layout created by `yaksa_create_contig` would describe the following data in the matrix: `[1 5 9 13 14 out of range memory]`. This is because, as already said, the first block of each vector element follows the last block of the previous vector element (`extent = true_extent = 52 bytes`). 
+Without resizing the extent of the `vector` datatype, the `col_maj` layout created by `yaksa_create_contig` would describe the following data in the matrix: `[1 5 9 13 14 out of range memory]`. This is because, as already said, the first block of each vector element follows the last block of the previous vector element (`extent = 52 bytes`). 
 
-By changing the `extent` to 4 bytes the first block of a vector element follows the first block of the previous vector element instead of the last. What happens in practice is that the blocks of the column layout are interleaved in `col_maj`, as further clarified in the following example.
+By changing the `extent` of `vector` from 52 to 4 bytes the first block of a vector element follows the first block of the previous vector element instead of the last, that is, `displ(b[i][j]) < displ(b[k][j])` for each `j` and `i < k`, and `displ(b[i][j+l]) > displ(b[k][j])` for each `l > 0` and `i < k`. What happens in practice is that the blocks of the column layout elements are interleaved in `col_maj`, as further clarified in the following example.
 
 ```c
 /* without resizing */
@@ -437,7 +437,7 @@ col-major = [1       5       9          13           vector_resized[0]
                    4       8         12          16] vector_resized[3]      
 ```
 
-Passing the `col_maj` layout to the Yaksa pack function, along with the original matrix, would produce the following matrix.
+Finally, passing the `col_maj` layout to the Yaksa pack function, along with the original matrix, would produce the following matrix.
 
 ```c
 1 5  9 13
