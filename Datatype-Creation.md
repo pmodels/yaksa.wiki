@@ -421,39 +421,27 @@ In Yaksa the datatype lower bound (lb) and extent define the position of the fir
 
 Without resizing the datatype's extent, the `col_maj` layout created by `yaksa_create_contig` would describe the following data in the matrix: `[1 5 9 13 14 out of range memory]`. This is because, as already said, the first block of each vector element follows the last block of the previous vector element (`extent = true_extent = 52 bytes`). 
 
-By changing the `extent` to 4 bytes the first block of a vector element follows the first block of the previous vector element instead of the last. What happens in practice is that the blocks of the column layout are interleaved in `col_maj`, as further clarified in the following example (arrows indicate ordering of blocks in the final layout).
+By changing the `extent` to 4 bytes the first block of a vector element follows the first block of the previous vector element instead of the last. What happens in practice is that the blocks of the column layout are interleaved in `col_maj`, as further clarified in the following example.
 
 ```c
 /* without resizing */
 row-major = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-col-major = [1 ----> 5 ----> 9 -------> 13 ---------+  vector[0]
-                                                    |
-           +----------------------------------------+
-           |
-           +-----------------------------> 14 - ... -> out of range
+col-major = [1       5       9          13           vector[0]
+                                           14   ...  vector[1]
 
 /* with resizing */
 row-major = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-col-major = [1 ----> 5-----> 9 -------> 13 ---------+  vector_resized[0]
-                                                    |
-           +----------------------------------------+                    
-           |
-           +-> 2 ----> 6 ----> 10 -------> 14 ------+  vector_resized[1]
-                                                    |
-           +----------------------------------------+                    
-           |
-           +---> 3 ----> 7 -----> 11 -------> 15 ---+  vector_resized[2]
-                                                    |
-           +----------------------------------------+
-           |
-           +-----> 4 ----> 8 ------> 12 -------> 16]   vector_resized[3]      
+col-major = [1       5       9          13           vector_resized[0]
+               2       6       10          14        vector_resized[1]
+                 3       7        11          15     vector_resized[2]
+                   4       8         12          16] vector_resized[3]      
 ```
 
 Passing the `col_maj` layout to the Yaksa pack function, along with the original matrix, would produce the following matrix.
 
 ```c
-1  5  9  13
-2  6 10  14
-3  7 11  15
-4  8 12  16
+1 5  9 13
+2 6 10 14
+3 7 11 15
+4 8 12 16
 ```
