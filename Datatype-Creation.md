@@ -349,7 +349,10 @@ int main()
     int rc = YAKSA_SUCCESS;
     yaksa_type_t str;
     yaksa_type_t array_of_types[4] = {
-        YAKSA_TYPE__INT16, YAKSA_TYPE__INT, YAKSA_TYPE__LONG, YAKSA_TYPE__LONG_DOUBLE};
+        YAKSA_TYPE__INT16, 
+        YAKSA_TYPE__INT, 
+        YAKSA_TYPE__LONG, 
+        YAKSA_TYPE__LONG_DOUBLE};
     int array_of_blocklengths[4] = {
         6, 3, 2, 1};
     intptr_t array_of_dispacements[4] = {
@@ -384,9 +387,7 @@ struct {
 ```
 
 ## Resized Layout
-The resized layout is useful in cases in which the ordering of blocks among datatype elements needs to be changed, for example when these are processed by a pack or unpack function. So far all the `yaksa_create_xxx` interfaces that have been discussed create layouts in which datatype elements are ordered by offset (either increasing or decreasing), that is, if `b[i][j]` is the `j-th` block of datatype element `i` and `displ(b[i][j])` is the displacement of the block in the final layout then `displ(b[i][j]) < displ(b[k][l])` for each pair `(j,l)` and `i < k` (increasing offset).
-
-One example in which `yaksa_create_resized` can be used is to change the layout of a square matrix from, say, row-major to column-major order. Consider the following square matrix as an example. 
+In this example we show how to use a resized vector datatype to perform a matrix transposition. Consider the following 4 by 4 matrix as input.
 
 ```c
  1  2  3  4 
@@ -394,41 +395,33 @@ One example in which `yaksa_create_resized` can be used is to change the layout 
  9 10 11 12
 13 14 15 16
 ```
-In a C program this is organized in memory using a row-major layout, meaning that all the elements in a row are contiguous in memory while elements in a column are non-contiguous. A column-major representation of the same square matrix can be achieved using a resized vector layout and a contiguous layout as follows:
+
+A matrix transposition layout can be created using the following code. 
 
 ```c
 yaksa_type_t vector;
 yaksa_type_t vector_resized;
-yaksa_type_t col_maj;
+yaksa_type_t transpose;
 
-/* create a column layout for elements in the square matrix. The layout
- * has 4 blocks (as the # of elements in a column), 1 element per block
- * (the element at each row in a column) and each block is distanced from
- * the predecessor block by 4 elements (the # of elements in a row) */   
+/* create a vector datatype for the elements in the matrix. The 
+ * layout has 4 blocks (as the # of elements in a column), 1
+ * element per block and a stride between blocks of 4 elements
+ * (the # of elements in a row) */   
 yaksa_create_vector(4, 1, 4, YAKSA_TYPE__INT, &vector);
 
 /* change the extent of the datatype from 52 to 4 bytes so that the 
  * first element of a column starts after the first element in the 
- * previous instead of the last and leave the lower bound unchanged */
+ * previous instead of the last */
 yaksa_create_resized(vector, 0, sizeof(int), &vector_resized);
 
-/* create a column major layout by lining up a number of resized
+/* create a transpose layout by lining up a number of resized
  * column layouts equal to the number of columns (i.e. 4) */
-yaksa_create_contig(4, vector_resized, &col_maj);
+yaksa_create_contig(4, vector_resized, &transpose);
 ```
 
-In Yaksa the datatype lower bound (lb) and extent define the position of the first element of the layout inside the user buffer and how many bytes this covers from beginning to end (including holes), respectively. `lb` and `extent` can be manipulated using `yaksa_create_resized`. The `vector` layout in the previous code, for example, has `lb = 0` and `extent = 52` (multiply the number of bytes in the `stride` by `count` and subtract the "hole" bytes at the end of the layout, i.e. 12).
-
-Without resizing the extent of the `vector` datatype, the `col_maj` layout created by `yaksa_create_contig` would describe the following data in the matrix: `[1 5 9 13 14 out of range memory]`. This is because, as already said, the first block of each vector element follows the last block of the previous vector element (`extent = 52 bytes`). 
-
-By changing the `extent` of `vector` from 52 to 4 bytes the first block of a vector element follows the first block of the previous vector element instead of the last, that is, `displ(b[i][j]) < displ(b[k][j])` for each `j` and `i < k`, and `displ(b[i][j+l]) > displ(b[k][j])` for each `l > 0` and `i < k`. What happens in practice is that the blocks of the column layout elements are interleaved in `col_maj`, as further clarified in the following example.
+In the previous code first we create a vector type representing columns in the original matrix. After, we resize the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the start of the next, thus by resizing the `extent` from the original 52 bytes to 4 we can make columns interleave with each other in the final `transpose` layout, as following shown.
 
 ```c
-/* without resizing */
-row-major = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-col-major = [1       5       9          13           vector[0]
-                                           14   ...  vector[1]
-
 /* with resizing */
 row-major = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
 col-major = [1       5       9          13           vector_resized[0]
@@ -437,7 +430,7 @@ col-major = [1       5       9          13           vector_resized[0]
                    4       8         12          16] vector_resized[3]      
 ```
 
-Finally, passing the `col_maj` layout to the Yaksa pack function, along with the original matrix, would produce the following matrix.
+Finally, passing the `transpose` type to the Yaksa pack routine, along with the original matrix, would produce the following transposed matrix.
 
 ```c
 1 5  9 13
@@ -445,3 +438,5 @@ Finally, passing the `col_maj` layout to the Yaksa pack function, along with the
 3 7 11 15
 4 8 12 16
 ```
+
+Note that without the resizing of the `extent` the second row of the matrix would start with the element `14` instead of `2` and memory outside the matrix would be erroneously referenced after it.
