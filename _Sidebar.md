@@ -1,12 +1,12 @@
+### User Documentation
+* [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
+* [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
+* [I/O Vector](https://github.com/pmodels/yaksa/wiki/IOVEC)
+* [Flatten and Unflatten](https://github.com/pmodels/yaksa/wiki/Flatten)
+
 ### Developer Documentation
 * [Contributing to Yaksa](https://github.com/pmodels/yaksa/wiki/Yaksa-Contributor-License-Agreement)
 * [Getting and Building](https://github.com/pmodels/yaksa/wiki/Getting-and-Building)
 * [Coding Standards](https://github.com/pmodels/yaksa/wiki/Coding-Standards)
 * [Code Documentation](https://github.com/pmodels/yaksa/wiki/Code-Documentation)
 * [Debugging](https://github.com/pmodels/yaksa/wiki/Debugging)
-
-### User Documentation
-* [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
-* [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
-* [I/O Vector](https://github.com/pmodels/yaksa/wiki/IOVEC)
-* [Flatten and Unflatten](https://github.com/pmodels/yaksa/wiki/Flatten)
