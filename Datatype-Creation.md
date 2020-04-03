@@ -423,11 +423,11 @@ In the previous code first we create a vector type representing columns in the o
 
 ```c
 /* with resizing */
-row-major = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-col-major = [1       5       9          13           vector_resized[0]
-               2       6       10          14        vector_resized[1]
-                 3       7        11          15     vector_resized[2]
-                   4       8         12          16] vector_resized[3]      
+input     = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+transpose = [1       5       9          13            vector_resized[0]
+               2       6       10          14         vector_resized[1]
+                 3       7        11          15      vector_resized[2]
+                   4       8         12          16]  vector_resized[3]      
 ```
 
 Finally, passing the `transpose` type to the Yaksa pack routine, along with the original matrix, would produce the following transposed matrix.
