@@ -225,7 +225,21 @@ int yaksa_free(yaksa_type_t type)
   * On error, a non-zero error code is returned.
 
 # Examples
-This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts.
+This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts. All the examples in this section produce layouts that are applied to the following input matrix:
+
+```c
+input_matrix =
+ 0  1  2  3  4  5  6  7
+ 8  9 10 11 12 13 14 15
+16 17 18 19 20 21 22 23
+24 25 26 27 28 29 30 31
+32 33 34 35 36 37 38 39
+40 41 42 43 44 45 46 47
+48 49 50 51 52 53 54 55
+56 57 58 59 60 61 62 63
+```
+
+Each element of the matrix is marked with the position of the element in memory.
 
 ## Contig Layout
 The following example showcases the use `yaksa_create_contig` API to create a new contig layout.
@@ -241,7 +255,7 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_contig(4, YAKSA_TYPE__INT, &contig);
+    rc = yaksa_create_contig(64, YAKSA_TYPE__INT, &contig);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(contig);
@@ -250,7 +264,7 @@ int main()
     return 0;
 }
 ```
-The code snippet creates a new contig layout containing 4 signed integer elements.
+The code snippet creates a new contig layout containing 64 signed integer elements, thus the `contig` layout covers all the elements in the `input_matrix`. 
 
 ## Hvector Layout
 The following example showcases the use `yaksa_create_hvector` API to create a new hvector layout.
@@ -266,7 +280,7 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hvector(4, 2, sizeof(int) * 4, YAKSA_TYPE__INT, &hvector);
+    rc = yaksa_create_hvector(8, 1, sizeof(int) * 8, YAKSA_TYPE__INT, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hvector);
@@ -276,7 +290,19 @@ int main()
 }
 ```
 
-The created hvector layout contains 4 blocks, each made of 2 signed integer elements and with a distance between the first elements of two consecutive blocks of 4 signed integers (or 16 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of signed integer elements (i.e. 4).
+The created `hvector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers (or 32 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of signed integer elements (i.e. 8). The `hvector` layout covers all the elements of the first column in `input_matrix` as following shown:
+
+```c
+input_matrix =
+ 0  x  x  x  x  x  x  x
+ 8  x  x  x  x  x  x  x
+16  x  x  x  x  x  x  x
+24  x  x  x  x  x  x  x
+32  x  x  x  x  x  x  x
+40  x  x  x  x  x  x  x
+48  x  x  x  x  x  x  x
+56  x  x  x  x  x  x  x
+```
 
 ## Hindexed Block Layout
 The following example showcases the use `yaksa_create_hindexed_block` API to create a new hindexed block layout.
@@ -288,13 +314,14 @@ int main()
 {
     int rc = YAKSA_SUCCESS;
     yaksa_type_t hindx_block;
-    intptr_t array_of_dispacements[4] = {
-        0, sizeof(int) * 5, sizeof(int) * 8, sizeof(int) * 12};
+    intptr_t array_of_dispacements[8] = {
+        sizeof(int) * 4 , sizeof(int) * 12, sizeof(int) * 20, sizeof(int) * 28,
+        sizeof(int) * 32, sizeof(int) * 40, sizeof(int) * 48, sizeof(int) * 56};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed_block(4, 2, array_of_displacements, YAKSA_TYPE__INT,
+    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
                                      &hindx_block);
     assert(rc == YAKSA_SUCCESS);
 
@@ -305,7 +332,19 @@ int main()
 }
 ```
 
-The created hindexed block layout contains 4 blocks, each made of 2 signed integer elements and with a distance from the first elements in the buffer of, respectively, 0, 20, 32, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed_block` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 8, and 12).
+The `hindx_block` layout covers the following elements in `input_matrix`:
+
+```c
+input_matrix =
+ x  x  x  x  4  5  6  7
+ x  x  x  x 12 13 14 15
+ x  x  x  x 20 21 22 23
+ x  x  x  x 28 29 30 31
+32 33 34 35  x  x  x  x
+40 41 42 43  x  x  x  x
+48 49 50 51  x  x  x  x
+56 57 58 59  x  x  x  x
+```
 
 ## Hindexed Layout
 The following example showcases the use `yaksa_create_hindexed` API to create a new hindexed layout.
@@ -317,15 +356,16 @@ int main()
 {
     int rc = YAKSA_SUCCESS;
     yaksa_type_t hindexed;
-    int array_of_blocklengths[4] = {
-        3, 2, 1, 2};
-    intptr_t array_of_dispacements[4] = {
-        0, sizeof(int) * 5, sizeof(int) * 9, sizeof(int) * 12};
+    int array_of_blocklengths[7] = {
+        1, 2, 2, 4, 4, 4, 4};
+    intptr_t array_of_dispacements[7] = {
+        sizeof(int) * 9 , sizeof(int) * 18, sizeof(int) * 26, sizeof(int) * 36,
+        sizeof(int) * 44, sizeof(int) * 52, sizeof(int) * 60};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed(4, array_of_blocklengths, array_of_displacements, 
+    rc = yaksa_create_hindexed(7, array_of_blocklengths, array_of_displacements, 
                                YAKSA_TYPE__INT, &hindexed);
     assert(rc == YAKSA_SUCCESS);
 
@@ -336,7 +376,19 @@ int main()
 }
 ```
 
-The created hindexed layout contains 4 blocks, each with, respectively, 3, 2, 1 and 2 signed integer elements, and with a distance from the first elements in the buffer of, respectively, 0, 20, 36, and 48 bytes (as indicated by the values in the displacement array). The same layout can also be obtained using `yaksa_create_indexed` by replacing the number of bytes in the displacement array with the number of signed integer elements (i.e. 0, 5, 9, and 12).
+The `hindexed` layout covers the following elements in input matrix:
+
+```c
+input_matrix =
+ x  x  x  x  x  x  x  x
+ x  9  x  x  x  x  x  x
+ x  x 18 19  x  x  x  x
+ x  x 26 27  x  x  x  x
+ x  x  x  x 36 37 38 39
+ x  x  x  x 44 45 46 47
+ x  x  x  x 52 53 54 55
+ x  x  x  x 60 61 62 63
+```
 
 ## Struct Layout
 The following example showcases the use `yaksa_create_struct` API to create a new struct layout.
@@ -349,7 +401,7 @@ int main()
     int rc = YAKSA_SUCCESS;
     yaksa_type_t str;
     yaksa_type_t array_of_types[4] = {
-        YAKSA_TYPE__INT16, 
+        YAKSA_TYPE__CHAR, 
         YAKSA_TYPE__INT, 
         YAKSA_TYPE__LONG, 
         YAKSA_TYPE__LONG_DOUBLE};
@@ -357,9 +409,9 @@ int main()
         6, 3, 2, 1};
     intptr_t array_of_dispacements[4] = {
         0,
-        (sizeof(int16_t) * 6),
-        (sizeof(int16_t) * 6) + (sizeof(int) * 3),
-        (sizeof(int16_t) * 6) + (sizeof(int) * 3) + (sizeof(long) * 2)};
+        (sizeof(char) * 6),
+        (sizeof(char) * 6) + (sizeof(int) * 3),
+        (sizeof(char) * 6) + (sizeof(int) * 3) + (sizeof(long) * 2)};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -379,7 +431,7 @@ The created struct layout describes to the following C structure
 
 ```c
 struct {
-    int16_t     a[6];
+    char        a[6];
     int         b[3];
     long        c[2];
     long double d;
@@ -390,10 +442,10 @@ struct {
 In this example we show how to use a resized vector datatype to perform a matrix transposition. Consider the following 4 by 4 matrix as input.
 
 ```c
- 1  2  3  4 
- 5  6  7  8
- 9 10 11 12
-13 14 15 16
+ 0  1  2  3 
+ 4  5  6  7
+ 8  9 10 11
+12 13 14 15
 ```
 
 A matrix transposition layout can be created using the following code. 
@@ -423,20 +475,20 @@ In the previous code first we create a vector type representing columns in the o
 
 ```c
 /* with resizing */
-input     = [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
-transpose = [1       5       9          13            vector_resized[0]
-               2       6       10          14         vector_resized[1]
-                 3       7        11          15      vector_resized[2]
-                   4       8         12          16]  vector_resized[3]      
+input     = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]
+transpose = [0       4       8         12            vector_resized[0]
+               1       5       9          13         vector_resized[1]
+                 2       6       10          14      vector_resized[2]
+                   3       7        11          15]  vector_resized[3]      
 ```
 
 Finally, passing the `transpose` type to the Yaksa pack routine, along with the original matrix, would produce the following transposed matrix.
 
 ```c
+0 4  8 12
 1 5  9 13
 2 6 10 14
 3 7 11 15
-4 8 12 16
 ```
 
-Note that without the resizing of the `extent` the second row of the matrix would start with the element `14` instead of `2` and memory outside the matrix would be erroneously referenced after it.
+Note that without the resizing of the `extent` the second row of the matrix would start with the element `13` instead of `1` and memory outside the matrix would be erroneously referenced after it.
