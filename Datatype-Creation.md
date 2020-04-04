@@ -225,7 +225,7 @@ int yaksa_free(yaksa_type_t type)
   * On error, a non-zero error code is returned.
 
 # Examples
-This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts. All the examples in this section produce layouts that are applied to the following input matrix:
+This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts. All the examples in this section (exception made for the struct datatype) produce layouts that are applied to the following input matrix:
 
 ```c
 input_matrix =
@@ -249,7 +249,7 @@ The following example showcases the use `yaksa_create_contig` API to create a ne
 
 int main()
 {
-    int rc = YAKSA_SUCCESS;
+    int rc;
     yaksa_type_t contig;
 
     yaksa_init(); /* before any yaksa API is called the library
@@ -274,7 +274,7 @@ The following example showcases the use `yaksa_create_hvector` API to create a n
 
 int main()
 {
-    int rc = YAKSA_SUCCESS;
+    int rc;
     yaksa_type_t hvector;
 
     yaksa_init(); /* before any yaksa API is called the library
@@ -312,9 +312,9 @@ The following example showcases the use `yaksa_create_hindexed_block` API to cre
 
 int main()
 {
-    int rc = YAKSA_SUCCESS;
+    int rc;
     yaksa_type_t hindx_block;
-    intptr_t array_of_dispacements[8] = {
+    intptr_t array_of_displacements[8] = {
         sizeof(int) * 4 , sizeof(int) * 12, sizeof(int) * 20, sizeof(int) * 28,
         sizeof(int) * 32, sizeof(int) * 40, sizeof(int) * 48, sizeof(int) * 56};
 
@@ -354,13 +354,14 @@ The following example showcases the use `yaksa_create_hindexed` API to create a 
 
 int main()
 {
-    int rc = YAKSA_SUCCESS;
+    int rc;
     yaksa_type_t hindexed;
     int array_of_blocklengths[7] = {
         1, 2, 2, 4, 4, 4, 4};
-    intptr_t array_of_dispacements[7] = {
-        sizeof(int) * 9 , sizeof(int) * 18, sizeof(int) * 26, sizeof(int) * 36,
-        sizeof(int) * 44, sizeof(int) * 52, sizeof(int) * 60};
+    intptr_t array_of_displacements[7] = {
+        sizeof(int) * 9 ,
+        sizeof(int) * 18, sizeof(int) * 26,
+        sizeof(int) * 36, sizeof(int) * 44, sizeof(int) * 52, sizeof(int) * 60};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -398,7 +399,7 @@ The following example showcases the use `yaksa_create_struct` API to create a ne
 
 int main()
 {
-    int rc = YAKSA_SUCCESS;
+    int rc;
     yaksa_type_t str;
     yaksa_type_t array_of_types[4] = {
         YAKSA_TYPE__CHAR, 
@@ -407,7 +408,7 @@ int main()
         YAKSA_TYPE__LONG_DOUBLE};
     int array_of_blocklengths[4] = {
         6, 3, 2, 1};
-    intptr_t array_of_dispacements[4] = {
+    intptr_t array_of_displacements[4] = {
         0,
         (sizeof(char) * 6),
         (sizeof(char) * 6) + (sizeof(int) * 3),
@@ -439,56 +440,62 @@ struct {
 ```
 
 ## Resized Layout
-In this example we show how to use a resized vector datatype to perform a matrix transposition. Consider the following 4 by 4 matrix as input.
+In this example we show how to use a resized vector datatype to perform a matrix transposition. A matrix transposition layout can be created using the following code. 
 
 ```c
- 0  1  2  3 
- 4  5  6  7
- 8  9 10 11
-12 13 14 15
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    yaksa_type_t vector;
+    yaksa_type_t vector_resized;
+    yaksa_type_t transpose;
+
+    yaksa_init();
+
+    /* create a vector datatype for the elements in the matrix. The 
+     * layout has 8 blocks (as the # of elements in a column), 1
+     * element per block and a stride between blocks of 8 elements
+     * (the # of elements in a row) */   
+    rc = yaksa_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
+    assert(rc == YAKSA_SUCCESS);
+
+    /* change the extent of the datatype from 228 to 4 bytes so that the 
+     * first element of a column starts after the first element in the 
+     * previous instead of the last */
+    rc = yaksa_create_resized(vector, 0, sizeof(int), &vector_resized);
+    assert(rc == YAKSA_SUCCESS);
+
+    /* create a transpose layout by lining up a number of resized
+     * column layouts equal to the number of columns (i.e. 8) */
+    rc = yaksa_create_contig(8, vector_resized, &transpose);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(vector);
+    yaksa_free(vector_resized);
+    yaksa_free(transpose);
+
+    yaksa_finalize();
+    return 0;
+}
 ```
 
-A matrix transposition layout can be created using the following code. 
-
-```c
-yaksa_type_t vector;
-yaksa_type_t vector_resized;
-yaksa_type_t transpose;
-
-/* create a vector datatype for the elements in the matrix. The 
- * layout has 4 blocks (as the # of elements in a column), 1
- * element per block and a stride between blocks of 4 elements
- * (the # of elements in a row) */   
-yaksa_create_vector(4, 1, 4, YAKSA_TYPE__INT, &vector);
-
-/* change the extent of the datatype from 52 to 4 bytes so that the 
- * first element of a column starts after the first element in the 
- * previous instead of the last */
-yaksa_create_resized(vector, 0, sizeof(int), &vector_resized);
-
-/* create a transpose layout by lining up a number of resized
- * column layouts equal to the number of columns (i.e. 4) */
-yaksa_create_contig(4, vector_resized, &transpose);
-```
-
-In the previous code first we create a vector type representing columns in the original matrix. After, we resize the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the start of the next, thus by resizing the `extent` from the original 52 bytes to 4 we can make columns interleave with each other in the final `transpose` layout, as following shown.
+In the previous code first we create a vector type representing columns in the original matrix. After, we resize the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the start of the next, thus by resizing the `extent` from the original 228 bytes to 4 we can make columns interleave with each other in the final `transpose` layout, as following shown.
 
 ```c
 /* with resizing */
-input     = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]
-transpose = [0       4       8         12            vector_resized[0]
-               1       5       9          13         vector_resized[1]
-                 2       6       10          14      vector_resized[2]
-                   3       7        11          15]  vector_resized[3]      
+input     = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 ...]
+transpose = [0               8                     16 ...  vector_resized[0]
+               1               9 ...                       vector_resized[1]
+                 2               10 ...                    vector_resized[2]
+                   3                11 ...                 vector_resized[3]
+                     4                 12 ...              vector_resized[4]
+                       5                  13 ...           vector_resized[5]
+                         6                   14 ...        vector_resized[6]
+                           7                    15 ...     vector_resized[7]     
 ```
 
-Finally, passing the `transpose` type to the Yaksa pack routine, along with the original matrix, would produce the following transposed matrix.
+Note that without the resizing of the `extent` the second row of the matrix would start with the element `57` instead of `1` and memory outside the matrix would be erroneously referenced after it.
 
-```c
-0 4  8 12
-1 5  9 13
-2 6 10 14
-3 7 11 15
-```
-
-Note that without the resizing of the `extent` the second row of the matrix would start with the element `13` instead of `1` and memory outside the matrix would be erroneously referenced after it.
+In [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) we show how the layouts presented in the above examples can be used with pack and unpack routines and the produced results.
