@@ -9,6 +9,7 @@
   * [Hindexed Block Layout](#hindexed-block-layout)
   * [Hindexed Layout](#hindexed-layout)
   * [Resized Layout](#resized-layout)
+  * [Partial Pack and Unpack](#partial-pack-and-unpack)
 
 # API
 ## yaksa_ipack()
@@ -77,9 +78,9 @@ int yaksa_request_test(yaksa_request_t request, int *completed)
   * On error, a non-zero error code is returned.
 
 # Examples
-The examples in this section build on the examples presented in [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation). We show how the produced data in the pack buffer looks like when considering different layouts. Moreover, we also show how to do partial pack and unpacks. This feature is useful when the original data has to be sent to another process over the network, for example, and the communication library cannot transfer the all data at once. In this case smaller portions of the data have to be transferred one after the other in sequence.
+The examples in this section build on the examples presented in [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation). They show how the produced data in the pack buffer looks like when considering different layouts. Moreover, they also show how to do partial pack and unpack. This feature is useful when the original data has to be sent to another process over the network, for example, and the communication library cannot transfer the all data at once. In this case smaller portions of the data have to be transferred one after the other in sequence.
 
-## Contig layout
+## Contig Layout
 Packing data using a contiguous layout has the effect of making an exact copy of the original data into the pack buffer, up to the number of bytes defined by the layout. Similarly, unpacking data using a contiguous layout has the effect of making an exact copy of the data in the pack buffer into the target buffer. The following code shows how to pack and unpack using the contiguous layout and the input data used in previous examples.
 
 ```c
@@ -114,7 +115,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* wait for unpacking to complete */
-    yaksa_request_wait(request);
+    rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(contig);
@@ -175,7 +176,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* wait for unpacking to complete */
-    yaksa_request_wait(request);
+    rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hvector);
@@ -244,7 +245,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* wait for unpacking to complete */
-    yaksa_request_wait(request);
+    rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hindx_block);
@@ -313,7 +314,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* wait for unpacking to complete */
-    yaksa_request_wait(request);
+    rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hindexed);
@@ -384,7 +385,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* wait for unpacking to complete */
-    yaksa_request_wait(request);
+    rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(vector);
@@ -420,4 +421,56 @@ unpack_buf=
 56 57 58 59 60 61 62 63
 ```
 
-The unpack buffer is identical to the original input buffer as a double transposition returns the original data.
+The unpack buffer is identical to the original input buffer as a double transposition returns the original matrix.
+
+## Partial Pack and Unpack
+As already said, there are cases in which pack/unpack might need to be performed to/from a buffer that can only contain a part of the original data. This is the case, for example, when transferring a very large buffer over the network. In such case it is more efficient to break up the packing/unpacking into smaller chunks and overlap the packing/unpacking of the current chunk with the transfer of the previous/next. This overlap between memory copy and network transfer can be achieved precisely using the partial packing/unpacking feature offered by Yaksa as shown in the following example.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    int matrix[64]; /* initialized with data from previous example */
+    int pack_buf[64];
+    int unpack_buf[64];
+    yaksa_type_t hindx_block;
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    /* For layout creation see corresponding example */
+
+    yaksa_request_t request;
+    uintptr_t actual_pack_bytes;
+
+    uintptr_t chunk = 64;
+    for (uintptr_t pos = 0; pos < 128; pos += chunk) {
+        /* start partial packing */
+        rc = yaksa_ipack(matrix, 1, hindx_block, pos, pack_buf,
+                         chunk, &actual_pack_bytes, &request);
+        assert(rc == YAKSA_SUCCESS);
+
+        /* wait for packing to complete */
+        rc = yaksa_request_wait(request);
+        assert(rc == YAKSA_SUCCESS);
+
+        /* start partial unpacking */
+        rc = yaksa_iunpack(pack_buf, chunk, unpack_buf, 1, 
+                           hindx_block, pos, &request);
+        assert(rc == YAKSA_SUCCESS);
+
+        /* wait for unpacking to complete */
+        rc = yaksa_request_wait(request);
+        assert(rc == YAKSA_SUCCESS);
+    }
+
+    yaksa_free(hindx_block);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The previous code is similar to the hindexed block example. The difference is that only half of the data in the input buffer is packed/unpacked at every iteration of the for loop.
