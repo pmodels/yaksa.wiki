@@ -1,1 +1,1 @@
-![](https://pmodels.github.io/yaksa-www/index.md)
+![](https://pmodels.github.io/yaksa-www/)
