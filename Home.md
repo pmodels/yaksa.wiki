@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/pmodels/yaksa-www/master/index.md)
+![](https://github.com/pmodels/yaksa-www/blob/master/index.md)
 
 Yaksa is a high-performance datatype engine for expressing, managing and manipulating data present in noncontiguous memory regions. It provides portable abstractions for structured noncontiguous data layouts that are much more comprehensive compared with traditional I/O vectors.
 
