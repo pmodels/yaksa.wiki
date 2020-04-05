@@ -225,7 +225,7 @@ int yaksa_free(yaksa_type_t type)
   * On error, a non-zero error code is returned.
 
 # Examples
-This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end of the section we also provide some real (more articulated) use case in which multiple APIs are being used to create the desired layouts. All the examples in this section (exception made for the struct datatype) produce layouts that are applied to the following input matrix:
+This section provides some practical example on how to create new data layouts using the Yaksa APIs described in the previous section. Simple examples are provided for each API. At the end this section also provides some real (more articulated) use case in which multiple APIs are being used to create the desired layouts. All the examples in this section (exception made for the struct datatype) produce layouts that are applied to the following input matrix:
 
 ```c
 input_matrix =
@@ -440,7 +440,7 @@ struct {
 ```
 
 ## Resized Layout
-In this example we show how to use a resized vector datatype to perform a matrix transposition. A matrix transposition layout can be created using the following code. 
+This example shows how to use a resized vector datatype to perform a matrix transposition. A matrix transposition layout can be created using the following code. 
 
 ```c
 #include <yaksa.h>
@@ -481,7 +481,7 @@ int main()
 }
 ```
 
-In the previous code first we create a vector type representing columns in the original matrix. After, we resize the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the start of the next, thus by resizing the `extent` from the original 228 bytes to 4 we can make columns interleave with each other in the final `transpose` layout, as following shown.
+The previous code creates a vector type representing columns in the original matrix. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the start of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, as following shown.
 
 ```c
 /* with resizing */
@@ -498,4 +498,4 @@ transpose = [0               8                     16 ...  vector_resized[0]
 
 Note that without the resizing of the `extent` the second row of the matrix would start with the element `57` instead of `1` and memory outside the matrix would be erroneously referenced after it.
 
-In [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) we show how the layouts presented in the above examples can be used with pack and unpack routines and the produced results.
+[Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) shows how the layouts presented in the above examples can be used with pack and unpack routines and the produced results.
