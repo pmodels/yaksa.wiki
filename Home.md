@@ -12,10 +12,9 @@ process-portable formats.
 
 Yaksa's backend includes support for CPUs as well as different GPUs.
 
-Yaksa is open-source and is distributed under the [BSD-3 license]({{
-site.github.license_url }}).  It is a community-developed software
+Yaksa is open-source and is distributed under the [BSD-3 license](githubusercontent.com/pmodels/yaksa/master/COPYRIGHT).  It is a community-developed software
 that anyone can contribute to based on its [Contributor License
-Agreement]({{ site.github.cla_url }}).
+Agreement](https://github.com/pmodels/yaksa/wiki/Yaksa-Contributor-License-Agreement).
 
 ## Supported Platforms
 
