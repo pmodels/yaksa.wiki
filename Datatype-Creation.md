@@ -14,7 +14,9 @@
   * [yaksa_free](#yaksa_free)
 
 # Overview
-This page describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct arbitrarily complex data layout representations using Yaksa derived datatypes.
+This document describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct arbitrarily complex data layout representations using Yaksa derived datatypes.
+
+The document presents the datatype creation APIs and showcases examples for each of them. [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) shows how the layouts presented in the examples can be used with pack and unpack routines.
 
 # API
 ## yaksa_create_contig()
@@ -478,18 +480,6 @@ input_matrix =
 
 The layout show above can also be obtained using `yaksa_create_hindexed_block` or `yaksa_create_hindexed`.
 
-## yaksa_free()
-```c
-int yaksa_free(yaksa_type_t type)
-```
-
-* Free datatype
-* Parameters
-  * [in] `type`: the datatype being freed
-* Return values
-  * On success, `YAKSA_SUCCESS` is returned.
-  * On error, a non-zero error code is returned.
-
 ## yaksa_create_resized()
 ```c
 int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent,
@@ -556,7 +546,7 @@ int main()
 }
 ```
 
-The previous code creates a vector type representing columns in `input_matrix` matrix. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, as following shown.
+The previous code creates a vector type representing columns in `input_matrix`. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, as following shown.
 
 ```c
 /* with resizing */
@@ -573,4 +563,14 @@ transpose    = [0               8                     16 ...  vector_resized[0]
 
 Note that without the resizing of the `extent` the second row of the matrix would start with the element `57` instead of `1` and memory outside the matrix would be erroneously referenced after it.
 
-[Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) shows how the layouts presented in the above examples can be used with pack and unpack routines and the produced results.
+## yaksa_free()
+```c
+int yaksa_free(yaksa_type_t type)
+```
+
+* Free datatype
+* Parameters
+  * [in] `type`: the datatype being freed
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
