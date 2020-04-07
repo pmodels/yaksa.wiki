@@ -2,12 +2,12 @@
 * [API](#api)
   * [yaksa_create_contig](#yaksa_create_contig)
   * [yaksa_create_dup](#yaksa_create_dup)
-  * [yaksa_create_hvector](#yaksa_create_hvector)
   * [yaksa_create_vector](#yaksa_create_vector)
-  * [yaksa_create_hindexed_block](#yaksa_create_hindexed_block)
+  * [yaksa_create_hvector](#yaksa_create_hvector)
   * [yaksa_create_indexed_block](#yaksa_create_indexed_block)
-  * [yaksa_create_hindexed](#yaksa_create_hindexed)
+  * [yaksa_create_hindexed_block](#yaksa_create_hindexed_block)
   * [yaksa_create_indexed](#yaksa_create_indexed)
+  * [yaksa_create_hindexed](#yaksa_create_hindexed)
   * [yaksa_create_struct](#yaksa_create_struct)
   * [yaksa_create_subarray](#yaksa_create_subarray)
   * [yaksa_create_resized](#yaksa_create_resized)
@@ -80,68 +80,6 @@ int yaksa_create_dup(yaksa_type_t oldtype, yaksa_type_t *newtype)
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-## yaksa_create_hvector()
-```c
-int yaksa_create_hvector(int count, int blocklength, intptr_t stride, 
-                         yaksa_type_t oldtype, yaksa_type_t *newtype)
-```
-* Create a hvector layout
-* Parameters
-  * [in] `count`: number of blocks in the vector
-  * [in] `blocklength`: length of each block
-  * [in] `stride`: increment from the start of one block to another (represented in bytes)
-  * [in] `oldtype`: base datatype forming each element in new type
-  * [out] `newtype`: final generated type
-* Return values
-  * On success, `YAKSA_SUCCESS` is returned.
-  * On error, a non-zero error code is returned.
-
-The following example showcases the use `yaksa_create_hvector` API to create a new hvector layout.
-
-```c
-#include <yaksa.h>
-
-int main()
-{
-    int rc;
-    int input_matrix[64] = {
-        0,  1,  2,  3,  4,  5,  6,  7,
-        8,  9, 10, 11, 12, 13, 14, 15,
-       16, 17, 18, 19, 20, 21, 22, 23,
-       24, 25, 26, 27, 28, 29, 30, 31,
-       32, 33, 34, 35, 36, 37, 38, 39,
-       40, 41, 42, 43, 44, 45, 46, 47,
-       48, 49, 50, 51, 52, 53, 54, 55,
-       56, 57, 58, 59, 60, 61, 62, 63};
-    yaksa_type_t hvector;
-
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
-
-    rc = yaksa_create_hvector(8, 1, sizeof(int) * 8, YAKSA_TYPE__INT, &hvector);
-    assert(rc == YAKSA_SUCCESS);
-
-    yaksa_free(hvector);
-
-    yaksa_finalize();
-    return 0;
-}
-```
-
-The created `hvector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers (or 32 bytes). The same layout can also be obtained using `yaksa_create_vector` by replacing the number of bytes in the stride with the number of signed integer elements (i.e. 8). The `hvector` layout covers all the elements of the first column in `input_matrix` as following shown:
-
-```c
-input_matrix =
- 0  x  x  x  x  x  x  x
- 8  x  x  x  x  x  x  x
-16  x  x  x  x  x  x  x
-24  x  x  x  x  x  x  x
-32  x  x  x  x  x  x  x
-40  x  x  x  x  x  x  x
-48  x  x  x  x  x  x  x
-56  x  x  x  x  x  x  x
-```
-
 ## yaksa_create_vector()
 ```c
 int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t oldtype,
@@ -159,24 +97,7 @@ int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t old
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-## yaksa_create_hindexed_block()
-```c
-int yaksa_create_hindexed_block(int count, int blocklength, 
-                                const intptr_t *array_of_displacements, 
-                                yaksa_type_t oldtype, yaksa_type_t *newtype)
-```
-* Create a block-hindexed layout
-* Parameters
-  * [in] `count`: number of blocks in the new type
-  * [in] `blocklength`: length of each block
-  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
-  * [in] `oldtype`: base datatype forming each element in the new type
-  * [out] `newtype`: final generated type
-* Return values
-  * On success, `YAKSA_SUCCESS` is returned.
-  * On error, a non-zero error code is returned.
-
-The following example showcases the use `yaksa_create_hindexed_block` API to create a new hindexed block layout.
+The following example showcases the use `yaksa_create_vector` API to create a new vector layout.
 
 ```c
 #include <yaksa.h>
@@ -193,40 +114,93 @@ int main()
        40, 41, 42, 43, 44, 45, 46, 47,
        48, 49, 50, 51, 52, 53, 54, 55,
        56, 57, 58, 59, 60, 61, 62, 63};
-    yaksa_type_t hindx_block;
-    intptr_t array_of_displacements[8] = {
-        sizeof(int) * 4 , sizeof(int) * 12, sizeof(int) * 20, sizeof(int) * 28,
-        sizeof(int) * 32, sizeof(int) * 40, sizeof(int) * 48, sizeof(int) * 56};
+    yaksa_type_t vector;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
-                                     &hindx_block);
+    rc = yaksa_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindx_block);
+    yaksa_free(vector);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The `hindx_block` layout covers the following elements in `input_matrix`:
+The created `vector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers. The same layout can also be obtained using `yaksa_create_hvector` by replacing the number of bytes in the stride with its number of bytes (i.e. 32). The `vector` layout covers all the elements of any of the columns in `input_matrix`. The following example shows the layout when it is applied to the beginning of `input_matrix` (the second column could be selected by applying the layout to `input_matrix + sizeof(int)`):
 
 ```c
 input_matrix =
- x  x  x  x  4  5  6  7
- x  x  x  x 12 13 14 15
- x  x  x  x 20 21 22 23
- x  x  x  x 28 29 30 31
-32 33 34 35  x  x  x  x
-40 41 42 43  x  x  x  x
-48 49 50 51  x  x  x  x
-56 57 58 59  x  x  x  x
+ 0  x  x  x  x  x  x  x
+ 8  x  x  x  x  x  x  x
+16  x  x  x  x  x  x  x
+24  x  x  x  x  x  x  x
+32  x  x  x  x  x  x  x
+40  x  x  x  x  x  x  x
+48  x  x  x  x  x  x  x
+56  x  x  x  x  x  x  x
 ```
 
-The same layout can also be obtained using `yaksa_create_indexed_block()` by expressing the displacement array in base datatype elements instead of bytes.
+## yaksa_create_hvector()
+```c
+int yaksa_create_hvector(int count, int blocklength, intptr_t stride, 
+                         yaksa_type_t oldtype, yaksa_type_t *newtype)
+```
+* Create a hvector layout
+* Parameters
+  * [in] `count`: number of blocks in the vector
+  * [in] `blocklength`: length of each block
+  * [in] `stride`: increment from the start of one block to another (represented in bytes)
+  * [in] `oldtype`: base datatype forming each element in new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
+The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which a datatype is used to read data from an input matrix, as an example. The matrix might contain the data points for an experiment, each of which might be made of many variables (e.g., pressure, humidity, wind velocity, altitude, etc). A user might be interested in reading only the first variable (i.e., pressure) for each data point; Thus, when using an hvector layout the only information (s)he needs is the base type of the variable of interest and the size of each point element, as following shown:
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    struct point {
+        double pressure;
+        double humidity;
+        unsigned wind_vel;
+        int altitude;
+        ...
+    };
+    struct point input_matrix[64] = {
+       p00, p01, p02, p03, p04, p05, p06, p07,
+       p08, p09, p10, p11, p12, p13, p14, p15,
+       p16, p17, p18, p19, p20, p21, p22, p23,
+       p24, p25, p26, p27, p28, p29, p30, p31,
+       p32, p33, p34, p35, p36, p37, p38, p39,
+       p40, p41, p42, p43, p44, p45, p46, p47,
+       p48, p49, p50, p51, p52, p53, p54, p55,
+       p56, p57, p58, p59, p60, p61, p62, p63};
+    yaksa_type_t pressure;
+
+    intptr_t point_size = sizeof(struct point);
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_vector(64, 1, point_size, YAKSA_TYPE__DOUBLE, &pressure);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(pressure);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The same result could not be achieved using the vector layout as the stride is not a multiple of the base type length (i.e. double in the case of pressure).
 
 ## yaksa_create_indexed_block()
 ```c
@@ -246,25 +220,7 @@ int yaksa_create_indexed_block(int count, int blocklength,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-## yaksa_create_hindexed()
-```c
-int yaksa_create_hindexed(int count, const int array_of_blocklengths, 
-                          const intptr_t *array_of_displacements, 
-                          yaksa_type_t oldtype, yaksa_type_t *newtype)
-```
-
-* Create an hindexed layout
-* Parameters
-  * [in] `count`: number of blocks int he new type
-  * [in] `array_of_blocklengths`: array of lengths of each block
-  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
-  * [in] `oldtype`: base datatype forming each element in the new type
-  * [out] `newtype`: final generated type
-* Return values
-  * On success, `YAKSA_SUCCESS` is returned.
-  * On error, a non-zero error code is returned.
-
-The following example showcases the use `yaksa_create_hindexed` API to create a new hindexed layout.
+The following example showcases the use `yaksa_create_indexed_block` API to create a new indexed block layout.
 
 ```c
 #include <yaksa.h>
@@ -281,43 +237,59 @@ int main()
        40, 41, 42, 43, 44, 45, 46, 47,
        48, 49, 50, 51, 52, 53, 54, 55,
        56, 57, 58, 59, 60, 61, 62, 63};
-    yaksa_type_t hindexed;
-    int array_of_blocklengths[7] = {
-        1, 2, 2, 4, 4, 4, 4};
-    intptr_t array_of_displacements[7] = {
-        sizeof(int) * 9 ,
-        sizeof(int) * 18, sizeof(int) * 26,
-        sizeof(int) * 36, sizeof(int) * 44, sizeof(int) * 52, sizeof(int) * 60};
+    yaksa_type_t indx_block;
+    intptr_t array_of_displacements[8] = {
+        4 , 12, 20, 28,
+        32, 40, 48, 56};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed(7, array_of_blocklengths, array_of_displacements, 
-                               YAKSA_TYPE__INT, &hindexed);
+    rc = yaksa_create_indexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
+                                    &indx_block);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindexed);
+    yaksa_free(indx_block);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The `hindexed` layout covers the following elements in input matrix:
+The `indx_block` layout covers the following elements in `input_matrix`:
 
 ```c
 input_matrix =
- x  x  x  x  x  x  x  x
- x  9  x  x  x  x  x  x
- x  x 18 19  x  x  x  x
- x  x 26 27  x  x  x  x
- x  x  x  x 36 37 38 39
- x  x  x  x 44 45 46 47
- x  x  x  x 52 53 54 55
- x  x  x  x 60 61 62 63
+ x  x  x  x  4  5  6  7
+ x  x  x  x 12 13 14 15
+ x  x  x  x 20 21 22 23
+ x  x  x  x 28 29 30 31
+32 33 34 35  x  x  x  x
+40 41 42 43  x  x  x  x
+48 49 50 51  x  x  x  x
+56 57 58 59  x  x  x  x
 ```
 
-The same layout can also be obtained using `yaksa_create()` by expressing the displacement array in base datatype elements instead of bytes.
+The same layout can also be obtained using `yaksa_create_hindexed_block()` by expressing the displacement array in bytes instead of base type elements.
+
+## yaksa_create_hindexed_block()
+```c
+int yaksa_create_hindexed_block(int count, int blocklength, 
+                                const intptr_t *array_of_displacements, 
+                                yaksa_type_t oldtype, yaksa_type_t *newtype)
+```
+* Create a block-hindexed layout
+* Parameters
+  * [in] `count`: number of blocks in the new type
+  * [in] `blocklength`: length of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
+Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using an indexed block layout.
 
 ## yaksa_create_indexed()
 ```c
@@ -331,6 +303,81 @@ int yaksa_create_indexed(int count, const int array_of_blocklengths,
   * [in] `count`: number of blocks int he new type
   * [in] `array_of_blocklengths`: array of lengths of each block
   * [in] `array_of_displacements`: starting offset to each block (represented in terms of the count of `oldtype`)
+  * [in] `oldtype`: base datatype forming each element in the new type
+  * [out] `newtype`: final generated type
+* Return values
+  * On success, `YAKSA_SUCCESS` is returned.
+  * On error, a non-zero error code is returned.
+
+The following example showcases the use `yaksa_create_indexed` API to create a new indexed layout.
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    int input_matrix[64] = {
+        0,  1,  2,  3,  4,  5,  6,  7,
+        8,  9, 10, 11, 12, 13, 14, 15,
+       16, 17, 18, 19, 20, 21, 22, 23,
+       24, 25, 26, 27, 28, 29, 30, 31,
+       32, 33, 34, 35, 36, 37, 38, 39,
+       40, 41, 42, 43, 44, 45, 46, 47,
+       48, 49, 50, 51, 52, 53, 54, 55,
+       56, 57, 58, 59, 60, 61, 62, 63};
+    yaksa_type_t indexed;
+    int array_of_blocklengths[7] = {
+        1,
+        2, 2, 
+        4, 4, 4, 4};
+    intptr_t array_of_displacements[7] = {
+        9 ,
+        18, 26,
+        36, 44, 52, 60};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_indexed(7, array_of_blocklengths, array_of_displacements, 
+                              YAKSA_TYPE__INT, &indexed);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(indexed);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The `indexed` layout covers the following elements in input matrix:
+
+```c
+input_matrix =
+ x  x  x  x  x  x  x  x
+ x  9  x  x  x  x  x  x
+ x  x 18 19  x  x  x  x
+ x  x 26 27  x  x  x  x
+ x  x  x  x 36 37 38 39
+ x  x  x  x 44 45 46 47
+ x  x  x  x 52 53 54 55
+ x  x  x  x 60 61 62 63
+```
+
+The same layout can also be obtained using `yaksa_create_hindexed()` by expressing the displacement array in bytes instead of base element units.
+
+## yaksa_create_hindexed()
+```c
+int yaksa_create_hindexed(int count, const int array_of_blocklengths, 
+                          const intptr_t *array_of_displacements, 
+                          yaksa_type_t oldtype, yaksa_type_t *newtype)
+```
+
+* Create an hindexed layout
+* Parameters
+  * [in] `count`: number of blocks int he new type
+  * [in] `array_of_blocklengths`: array of lengths of each block
+  * [in] `array_of_displacements`: starting offset to each block (represented in bytes)
   * [in] `oldtype`: base datatype forming each element in the new type
   * [out] `newtype`: final generated type
 * Return values
