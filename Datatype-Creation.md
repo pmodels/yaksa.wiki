@@ -159,7 +159,7 @@ int yaksa_create_hvector(int count, int blocklength, intptr_t stride,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which a datatype is used to read data from an input matrix, as an example. The matrix might contain the data points for an experiment, each of which might be made of many variables (e.g., x and y). A user might be interested in reading only the first variable (i.e., x) for each data point; Thus, when using an hvector layout the only information (s)he needs is the base type of the variable of interest and the size of each point element, as following shown:
+The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which every element of an input matrix is represented by a pair of variables (x, y) of different type. A user might be interested in reading only the first variable (i.e., x) for each element. When using an hvector layout the user needs the base type of the variable of interest and the size of each element, as following shown:
 
 ```c
 #include <yaksa.h>
@@ -187,7 +187,7 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_vector(64, 1, point_size, YAKSA_TYPE__INT, &x_type);
+    rc = yaksa_create_hvector(64, 1, point_size, YAKSA_TYPE__INT, &x_type);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(x_type);
@@ -197,7 +197,7 @@ int main()
 }
 ```
 
-The following example shows the layout when it is applied to the beginning of `input_matrix`:
+The following example shows the layout when the `x_type` datatype is applied to the `input_matrix`:
 
 ```c
 input_matrix=
@@ -300,7 +300,7 @@ int yaksa_create_hindexed_block(int count, int blocklength,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using an indexed block layout as shown in the following example:
+Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using byte displacements (rather than units of the base type) as shown in the following example:
 
 ```c
 #include <yaksa.h>
@@ -448,7 +448,7 @@ int yaksa_create_hindexed(int count, const int array_of_blocklengths,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-Similarly to the previously described hvector and hindexed block datatypes, the hindexed datatype can be used to access heterogeneous data using an indexed layout as shown in the following example:
+Similarly to the previously described hvector and hindexed block datatypes, the hindexed datatype can be used to access heterogeneous data using byte displacements (rather than units of the base type) as shown in the following example:
 
 ```c
 #include <yaksa.h>
