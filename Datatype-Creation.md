@@ -159,7 +159,7 @@ int yaksa_create_hvector(int count, int blocklength, intptr_t stride,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which a datatype is used to read data from an input matrix, as an example. The matrix might contain the data points for an experiment, each of which might be made of many variables (e.g., pressure, humidity, wind velocity, altitude, etc). A user might be interested in reading only the first variable (i.e., pressure) for each data point; Thus, when using an hvector layout the only information (s)he needs is the base type of the variable of interest and the size of each point element, as following shown:
+The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which a datatype is used to read data from an input matrix, as an example. The matrix might contain the data points for an experiment, each of which might be made of many variables (e.g., x and y). A user might be interested in reading only the first variable (i.e., x) for each data point; Thus, when using an hvector layout the only information (s)he needs is the base type of the variable of interest and the size of each point element, as following shown:
 
 ```c
 #include <yaksa.h>
@@ -168,39 +168,50 @@ int main()
 {
     int rc;
     struct point {
-        double pressure;
-        double humidity;
-        unsigned wind_vel;
-        int altitude;
-        ...
+        int  x;
+        char y;
     };
     struct point input_matrix[64] = {
-       p00, p01, p02, p03, p04, p05, p06, p07,
-       p08, p09, p10, p11, p12, p13, p14, p15,
-       p16, p17, p18, p19, p20, p21, p22, p23,
-       p24, p25, p26, p27, p28, p29, p30, p31,
-       p32, p33, p34, p35, p36, p37, p38, p39,
-       p40, p41, p42, p43, p44, p45, p46, p47,
-       p48, p49, p50, p51, p52, p53, p54, p55,
-       p56, p57, p58, p59, p60, p61, p62, p63};
-    yaksa_type_t pressure;
+       {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
+       {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
+       {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
+       {3,0}, {3,1}, {3,2}, {3,3}, {3,4}, {3,5}, {3,6}, {3,7},
+       {4,0}, {4,1}, {4,2}, {4,3}, {4,4}, {4,5}, {4,6}, {4,7},
+       {5,0}, {5,1}, {5,2}, {5,3}, {5,4}, {5,5}, {5,6}, {5,7},
+       {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
+       {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
+    yaksa_type_t x_type;
 
     intptr_t point_size = sizeof(struct point);
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_vector(64, 1, point_size, YAKSA_TYPE__DOUBLE, &pressure);
+    rc = yaksa_create_vector(64, 1, point_size, YAKSA_TYPE__INT, &x_type);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(pressure);
+    yaksa_free(x_type);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The same result could not be achieved using the vector layout as the stride is not a multiple of the base type length (i.e. double in the case of pressure).
+The following example shows the layout when it is applied to the beginning of `input_matrix`:
+
+```c
+input_matrix=
+0  0  0  0  0  0  0  0
+1  1  1  1  1  1  1  1
+2  2  2  2  2  2  2  2
+3  3  3  3  3  3  3  3
+4  4  4  4  4  4  4  4
+5  5  5  5  5  5  5  5
+6  6  6  6  6  6  6  6
+7  7  7  7  7  7  7  7
+```
+
+The same result could not be achieved using the vector layout as the stride is not a multiple of the base type length (i.e. int in case of `x`).
 
 ## yaksa_create_indexed_block()
 ```c
@@ -289,7 +300,60 @@ int yaksa_create_hindexed_block(int count, int blocklength,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
-Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using an indexed block layout.
+Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using an indexed block layout as shown in the following example:
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    struct point {
+        int  x;
+        char y;
+    };
+    struct point input_matrix[64] = {
+       {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
+       {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
+       {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
+       {3,0}, {3,1}, {3,2}, {3,3}, {3,4}, {3,5}, {3,6}, {3,7},
+       {4,0}, {4,1}, {4,2}, {4,3}, {4,4}, {4,5}, {4,6}, {4,7},
+       {5,0}, {5,1}, {5,2}, {5,3}, {5,4}, {5,5}, {5,6}, {5,7},
+       {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
+       {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
+    yaksa_type_t hindx_block;
+    intptr_t point_size = sizeof(struct point);
+    intptr_t array_of_displacements[8] = {
+        4  * point_size, 12 * point_size, 20 * point_size, 28 * point_size,
+        32 * point_size, 40 * point_size, 48 * point_size, 56 * point_size};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
+                                     &hindx_block);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(hindx_block);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The following example shows the layout when it is applied to the beginning of `input_matrix`:
+
+```c
+input_matrix=
+x  x  x  x  0  0  0  0
+x  x  x  x  1  1  1  1
+x  x  x  x  2  2  2  2
+x  x  x  x  3  3  3  3
+4  4  4  4  x  x  x  x
+5  5  5  5  x  x  x  x
+6  6  6  6  x  x  x  x
+7  7  7  7  x  x  x  x
+```
 
 ## yaksa_create_indexed()
 ```c
@@ -383,6 +447,66 @@ int yaksa_create_hindexed(int count, const int array_of_blocklengths,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+Similarly to the previously described hvector and hindexed block datatypes, the hindexed datatype can be used to access heterogeneous data using an indexed layout as shown in the following example:
+
+```c
+#include <yaksa.h>
+
+int main()
+{
+    int rc;
+    struct point {
+        int  x;
+        char y;
+    };
+    struct point input_matrix[64] = {
+       {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
+       {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
+       {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
+       {3,0}, {3,1}, {3,2}, {3,3}, {3,4}, {3,5}, {3,6}, {3,7},
+       {4,0}, {4,1}, {4,2}, {4,3}, {4,4}, {4,5}, {4,6}, {4,7},
+       {5,0}, {5,1}, {5,2}, {5,3}, {5,4}, {5,5}, {5,6}, {5,7},
+       {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
+       {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
+    intptr_t point_size = sizeof(struct point);
+    yaksa_type_t indexed;
+    int array_of_blocklengths[7] = {
+        1,
+        2, 2, 
+        4, 4, 4, 4};
+    intptr_t array_of_displacements[7] = {
+        9  * point_size,
+        18 * point_size, 26 * point_size,
+        36 * point_size, 44 * point_size, 52 * point_size, 60 * point_size};
+
+    yaksa_init(); /* before any yaksa API is called the library
+                     must be initialized */
+
+    rc = yaksa_create_hindexed(7, array_of_blocklengths, array_of_displacements, 
+                               YAKSA_TYPE__INT, &hindexed);
+    assert(rc == YAKSA_SUCCESS);
+
+    yaksa_free(hindexed);
+
+    yaksa_finalize();
+    return 0;
+}
+```
+
+The following example shows the layout when it is applied to the beginning of `input_matrix`:
+
+```c
+input_matrix=
+x  x  x  x  x  x  x  x
+x  1  x  x  x  x  x  x
+x  x  2  2  x  x  x  x
+x  x  3  3  x  x  x  x
+x  x  x  x  4  4  4  4
+x  x  x  x  5  5  5  5
+x  x  x  x  6  6  6  6
+x  x  x  x  7  7  7  7
+```
 
 ## yaksa_create_struct()
 ```c
