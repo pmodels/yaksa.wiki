@@ -5,9 +5,9 @@
   * [yaksa_request_test](#yaksa_request_test)
 * [Examples](#examples)
   * [Contig Layout](#contig-layout)
-  * [Hvector Layout](#hvector-layout)
-  * [Hindexed Block Layout](#hindexed-block-layout)
-  * [Hindexed Layout](#hindexed-layout)
+  * [Vector Layout](#vector-layout)
+  * [Indexed Block Layout](#indexed-block-layout)
+  * [Indexed Layout](#indexed-layout)
   * [Resized Layout](#resized-layout)
   * [Partial Pack and Unpack](#partial-pack-and-unpack)
 
@@ -141,8 +141,8 @@ pack_buf = unpack_buf =
 56 57 58 59 60 61 62 63
 ```
 
-## Hvector Layout
-The following code shows how to pack and unpack using the hvector layout and the input matrix used in previous examples.
+## Vector Layout
+The following code shows how to pack and unpack using the vector layout and the input matrix used in previous examples.
 
 ```c
 #include <yaksa.h>
@@ -153,7 +153,7 @@ int main()
     int input_matrix[64]; /* initialized with data from previous example */
     int pack_buf[64];
     int unpack_buf[64];
-    yaksa_type_t hvector;
+    yaksa_type_t vector;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -166,7 +166,7 @@ int main()
     /* start packing.
      * note that we can request more bytes in max_pack_bytes and will
      * get the correct number of packed bytes in actual_pack_bytes */
-    rc = yaksa_ipack(input_matrix, 1, hvector, pack_buf, 256,
+    rc = yaksa_ipack(input_matrix, 1, vector, pack_buf, 256,
                      &actual_pack_bytes, &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -175,7 +175,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* start unpacking */
-    rc = yaksa_iunpack(pack_buf, 32, unpack_buf, 1, hvector, 0,
+    rc = yaksa_iunpack(pack_buf, 32, unpack_buf, 1, vector, 0,
                        &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -183,7 +183,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hvector);
+    yaksa_free(vector);
 
     yaksa_finalize();
     return 0;
@@ -214,8 +214,8 @@ unpack_buf=
 56  0  0  0  0  0  0  0
 ```
 
-## Hindexed Block Layout
-The following code shows how to pack and unpack using the hindexed block layout and the input matrix used in previous examples.
+## Indexed Block Layout
+The following code shows how to pack and unpack using the indexed block layout and the input matrix used in previous examples.
 
 ```c
 #include <yaksa.h>
@@ -226,7 +226,7 @@ int main()
     int input_matrix[64]; /* initialized with data from previous example */
     int pack_buf[64];
     int unpack_buf[64];
-    yaksa_type_t hindx_block;
+    yaksa_type_t indx_block;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -237,7 +237,7 @@ int main()
     uintptr_t actual_pack_bytes;
 
     /* start packing */
-    rc = yaksa_ipack(input_matrix, 1, hindx_block, pack_buf, 256,
+    rc = yaksa_ipack(input_matrix, 1, indx_block, pack_buf, 256,
                      &actual_pack_bytes, &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -246,7 +246,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* start unpacking */
-    rc = yaksa_iunpack(pack_buf, 128, unpack_buf, 1, hindx_block, 0,
+    rc = yaksa_iunpack(pack_buf, 128, unpack_buf, 1, indx_block, 0,
                        &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -254,7 +254,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindx_block);
+    yaksa_free(indx_block);
 
     yaksa_finalize();
     return 0;
@@ -285,8 +285,8 @@ unpack_buf=
 56 57 58 59  0  0  0  0
 ```
 
-## Hindexed
-The following code shows how to pack and unpack using the hindexed layout and the input matrix used in previous examples.
+## Indexed
+The following code shows how to pack and unpack using the indexed layout and the input matrix used in previous examples.
 
 ```c
 #include <yaksa.h>
@@ -297,7 +297,7 @@ int main()
     int input_matrix[64]; /* initialized with data from previous example */
     int pack_buf[64];
     int unpack_buf[64];
-    yaksa_type_t hindexed;
+    yaksa_type_t indexed;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -308,7 +308,7 @@ int main()
     uintptr_t actual_pack_bytes;
 
     /* start packing */
-    rc = yaksa_ipack(input_matrix, 1, hindexed, pack_buf, 256,
+    rc = yaksa_ipack(input_matrix, 1, indexed, pack_buf, 256,
                      &actual_pack_bytes, &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -317,7 +317,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     /* start unpacking */
-    rc = yaksa_iunpack(pack_buf, 84, unpack_buf, 1, hindexed, 0,
+    rc = yaksa_iunpack(pack_buf, 84, unpack_buf, 1, indexed, 0,
                        &request);
     assert(rc == YAKSA_SUCCESS);
 
@@ -325,7 +325,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindexed);
+    yaksa_free(indexed);
 
     yaksa_finalize();
     return 0;
@@ -445,7 +445,7 @@ int main()
     int input_matrix[64]; /* initialized with data from previous example */
     int pack_buf[64];
     int unpack_buf[64];
-    yaksa_type_t hindx_block;
+    yaksa_type_t indx_block;
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
@@ -458,7 +458,7 @@ int main()
     uintptr_t chunk = 64;
     for (uintptr_t pos = 0; pos < 128; pos += chunk) {
         /* start partial packing */
-        rc = yaksa_ipack(input_matrix, 1, hindx_block, pos, pack_buf,
+        rc = yaksa_ipack(input_matrix, 1, indx_block, pos, pack_buf,
                          chunk, &actual_pack_bytes, &request);
         assert(rc == YAKSA_SUCCESS);
 
@@ -468,7 +468,7 @@ int main()
 
         /* start partial unpacking */
         rc = yaksa_iunpack(pack_buf, chunk, unpack_buf, 1, 
-                           hindx_block, pos, &request);
+                           indx_block, pos, &request);
         assert(rc == YAKSA_SUCCESS);
 
         /* wait for unpacking to complete */
@@ -476,11 +476,11 @@ int main()
         assert(rc == YAKSA_SUCCESS);
     }
 
-    yaksa_free(hindx_block);
+    yaksa_free(indx_block);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The previous code is similar to the hindexed block example. The difference is that only half of the data in the input buffer is packed/unpacked at every iteration of the for loop.
+The previous code is similar to the indexed block example. The difference is that only half of the data in the input buffer is packed/unpacked at every iteration of the for loop.
