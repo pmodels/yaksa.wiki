@@ -1,4 +1,5 @@
 ### User Documentation
+* [Init and Finalize](https://github.com/pmodels/yaksa/wiki/Init-and-Finalize)
 * [Builtin Types](https://github.com/pmodels/yaksa/wiki/Builtin-Datatypes)
 * [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
 * [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
