@@ -2,7 +2,7 @@
 * [Builtin Datatypes](https://github.com/pmodels/yaksa/wiki/Builtin-Datatypes)
 * [Init and Finalize](https://github.com/pmodels/yaksa/wiki/Init-and-Finalize)
 * [Utility](https://github.com/pmodels/yaksa/wiki/Utility)
-* [Creating New Datatypes](https://github.com/pmodels/yaksa/wiki/Datatype-Creation)
+* [Creating New Datatypes](https://github.com/pmodels/yaksa/wiki/Creating-New-Datatypes)
 * [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
 * [I/O Vector](https://github.com/pmodels/yaksa/wiki/IOVEC)
 * [Flatten and Unflatten](https://github.com/pmodels/yaksa/wiki/Flatten)
