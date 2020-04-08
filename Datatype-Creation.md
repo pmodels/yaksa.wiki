@@ -33,6 +33,8 @@ int yaksa_create_contig(int count, yaksa_type_t oldtype, yaksa_type_t *newtype)
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 The following example showcases the use `yaksa_create_contig` API to create a new contig layout.
 
 ```c
@@ -97,6 +99,8 @@ int yaksa_create_vector(int count, int blocklength, int stride, yaksa_type_t old
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 The following example showcases the use `yaksa_create_vector` API to create a new vector layout.
 
 ```c
@@ -158,6 +162,8 @@ int yaksa_create_hvector(int count, int blocklength, intptr_t stride,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. Consider the case in which every element of an input matrix is represented by a pair of variables (x, y) of different type. A user might be interested in reading only the first variable (i.e., x) for each element. When using an hvector layout the user needs the base type of the variable of interest and the size of each element, as following shown:
 
@@ -231,6 +237,8 @@ int yaksa_create_indexed_block(int count, int blocklength,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 The following example showcases the use `yaksa_create_indexed_block` API to create a new indexed block layout.
 
 ```c
@@ -299,6 +307,8 @@ int yaksa_create_hindexed_block(int count, int blocklength,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 Similarly to the previously described hvector datatype, the hindexed block datatype can be used to access heterogeneous data using byte displacements (rather than units of the base type) as shown in the following example:
 
@@ -372,6 +382,8 @@ int yaksa_create_indexed(int count, const int array_of_blocklengths,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 The following example showcases the use `yaksa_create_indexed` API to create a new indexed layout.
 
@@ -447,6 +459,8 @@ int yaksa_create_hindexed(int count, const int array_of_blocklengths,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 Similarly to the previously described hvector and hindexed block datatypes, the hindexed datatype can be used to access heterogeneous data using byte displacements (rather than units of the base type) as shown in the following example:
 
@@ -527,6 +541,8 @@ int yaksa_create_struct(int count, const int *array_of_blocklengths,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 The following example showcases the use `yaksa_create_struct` API to create a new struct layout.
 
 ```c
@@ -595,6 +611,8 @@ int yaksa_create_subarray(int ndims, const int *array_of_sizes,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 The following example showcases the use `yaksa_create_subarray` API to create a new subarray layout.
 
@@ -666,6 +684,9 @@ int yaksa_create_resized(yaksa_type_t oldtype, intptr_t lb, uintptr_t extent,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
+
 
 This example shows how to use a resized vector datatype to perform a matrix transposition. A matrix transposition layout can be created using the following code. 
 
