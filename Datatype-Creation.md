@@ -132,15 +132,15 @@ int main()
 The created `vector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers. The same layout can also be obtained using `yaksa_create_hvector` by replacing the number of bytes in the stride with its number of bytes (i.e. 32). The `vector` layout covers all the elements of any of the columns in `input_matrix`. The following example shows the layout when it is applied to the beginning of `input_matrix` (the second column could be selected by applying the layout to `input_matrix + sizeof(int)`):
 
 ```c
-input_matrix =
- 0  x  x  x  x  x  x  x
- 8  x  x  x  x  x  x  x
-16  x  x  x  x  x  x  x
-24  x  x  x  x  x  x  x
-32  x  x  x  x  x  x  x
-40  x  x  x  x  x  x  x
-48  x  x  x  x  x  x  x
-56  x  x  x  x  x  x  x
+/* input_matrix layout */      /* input_matrix + 4 layout */
+  0  x  x  x  x  x  x  x             1  x  x  x  x  x  x
+  8  x  x  x  x  x  x  x          x  9  x  x  x  x  x  x
+ 16  x  x  x  x  x  x  x          x 17  x  x  x  x  x  x
+ 24  x  x  x  x  x  x  x          x 25  x  x  x  x  x  x
+ 32  x  x  x  x  x  x  x          x 33  x  x  x  x  x  x
+ 40  x  x  x  x  x  x  x          x 41  x  x  x  x  x  x
+ 48  x  x  x  x  x  x  x          x 49  x  x  x  x  x  x
+ 56  x  x  x  x  x  x  x          x 57  x  x  x  x  x  x
 ```
 
 ## yaksa_create_hvector()
@@ -200,15 +200,15 @@ int main()
 The following example shows the layout when the `x_type` datatype is applied to the `input_matrix`:
 
 ```c
-input_matrix=
-0  0  0  0  0  0  0  0
-1  1  1  1  1  1  1  1
-2  2  2  2  2  2  2  2
-3  3  3  3  3  3  3  3
-4  4  4  4  4  4  4  4
-5  5  5  5  5  5  5  5
-6  6  6  6  6  6  6  6
-7  7  7  7  7  7  7  7
+/* input_matrix layout */
+ 0  0  0  0  0  0  0  0
+ 1  1  1  1  1  1  1  1
+ 2  2  2  2  2  2  2  2
+ 3  3  3  3  3  3  3  3
+ 4  4  4  4  4  4  4  4
+ 5  5  5  5  5  5  5  5
+ 6  6  6  6  6  6  6  6
+ 7  7  7  7  7  7  7  7
 ```
 
 The same result could not be achieved using the vector layout as the stride is not a multiple of the base type length (i.e. int in case of `x`).
@@ -270,15 +270,15 @@ int main()
 The `indx_block` layout covers the following elements in `input_matrix`:
 
 ```c
-input_matrix =
- x  x  x  x  4  5  6  7
- x  x  x  x 12 13 14 15
- x  x  x  x 20 21 22 23
- x  x  x  x 28 29 30 31
-32 33 34 35  x  x  x  x
-40 41 42 43  x  x  x  x
-48 49 50 51  x  x  x  x
-56 57 58 59  x  x  x  x
+/* input_matrix layout */
+  x  x  x  x  4  5  6  7
+  x  x  x  x 12 13 14 15
+  x  x  x  x 20 21 22 23
+  x  x  x  x 28 29 30 31
+ 32 33 34 35  x  x  x  x
+ 40 41 42 43  x  x  x  x
+ 48 49 50 51  x  x  x  x
+ 56 57 58 59  x  x  x  x
 ```
 
 The same layout can also be obtained using `yaksa_create_hindexed_block()` by expressing the displacement array in bytes instead of base type elements.
@@ -344,15 +344,15 @@ int main()
 The following example shows the layout when it is applied to the beginning of `input_matrix`:
 
 ```c
-input_matrix=
-x  x  x  x  0  0  0  0
-x  x  x  x  1  1  1  1
-x  x  x  x  2  2  2  2
-x  x  x  x  3  3  3  3
-4  4  4  4  x  x  x  x
-5  5  5  5  x  x  x  x
-6  6  6  6  x  x  x  x
-7  7  7  7  x  x  x  x
+/* input_matrix layout */
+ x  x  x  x  0  0  0  0
+ x  x  x  x  1  1  1  1
+ x  x  x  x  2  2  2  2
+ x  x  x  x  3  3  3  3
+ 4  4  4  4  x  x  x  x
+ 5  5  5  5  x  x  x  x
+ 6  6  6  6  x  x  x  x
+ 7  7  7  7  x  x  x  x
 ```
 
 ## yaksa_create_indexed()
@@ -417,15 +417,15 @@ int main()
 The `indexed` layout covers the following elements in input matrix:
 
 ```c
-input_matrix =
- x  x  x  x  x  x  x  x
- x  9  x  x  x  x  x  x
- x  x 18 19  x  x  x  x
- x  x 26 27  x  x  x  x
- x  x  x  x 36 37 38 39
- x  x  x  x 44 45 46 47
- x  x  x  x 52 53 54 55
- x  x  x  x 60 61 62 63
+/* input_matrix layout */
+  x  x  x  x  x  x  x  x
+  x  9  x  x  x  x  x  x
+  x  x 18 19  x  x  x  x
+  x  x 26 27  x  x  x  x
+  x  x  x  x 36 37 38 39
+  x  x  x  x 44 45 46 47
+  x  x  x  x 52 53 54 55
+  x  x  x  x 60 61 62 63
 ```
 
 The same layout can also be obtained using `yaksa_create_hindexed()` by expressing the displacement array in bytes instead of base element units.
@@ -497,15 +497,15 @@ int main()
 The following example shows the layout when it is applied to the beginning of `input_matrix`:
 
 ```c
-input_matrix=
-x  x  x  x  x  x  x  x
-x  1  x  x  x  x  x  x
-x  x  2  2  x  x  x  x
-x  x  3  3  x  x  x  x
-x  x  x  x  4  4  4  4
-x  x  x  x  5  5  5  5
-x  x  x  x  6  6  6  6
-x  x  x  x  7  7  7  7
+/* input_matrix layout */
+ x  x  x  x  x  x  x  x
+ x  1  x  x  x  x  x  x
+ x  x  2  2  x  x  x  x
+ x  x  3  3  x  x  x  x
+ x  x  x  x  4  4  4  4
+ x  x  x  x  5  5  5  5
+ x  x  x  x  6  6  6  6
+ x  x  x  x  7  7  7  7
 ```
 
 ## yaksa_create_struct()
@@ -638,15 +638,15 @@ int main()
 The `subarray` layout covers the following elements in `input_matrix`:
 
 ```c
-input_matrix =
- x  x  x  x  x  x  x  x
- x  x  x  x  x  x  x  x
- x  x  x  x  x  x  x  x
- x  x  x  x  x  x  x  x
- x  x  x  x 36 37 38 39
- x  x  x  x 44 45 46 47
- x  x  x  x 52 53 54 55
- x  x  x  x 60 61 62 63
+/* input_matrix layout */
+  x  x  x  x  x  x  x  x
+  x  x  x  x  x  x  x  x
+  x  x  x  x  x  x  x  x
+  x  x  x  x  x  x  x  x
+  x  x  x  x 36 37 38 39
+  x  x  x  x 44 45 46 47
+  x  x  x  x 52 53 54 55
+  x  x  x  x 60 61 62 63
 ```
 
 The layout show above can also be obtained using `yaksa_create_hindexed_block` or `yaksa_create_hindexed`.
@@ -717,19 +717,18 @@ int main()
 }
 ```
 
-The previous code creates a vector type representing columns in `input_matrix`. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, as following shown.
+The previous code creates a vector type representing columns in `input_matrix`. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, the resulting layout for input matrix follows.
 
 ```c
-/* with resizing */
-input_matrix = [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 ...]
-transpose    = [0               8                     16 ...  vector_resized[0]
-                  1               9 ...                       vector_resized[1]
-                    2               10 ...                    vector_resized[2]
-                      3                11 ...                 vector_resized[3]
-                        4                 12 ...              vector_resized[4]
-                          5                  13 ...           vector_resized[5]
-                            6                   14 ...        vector_resized[6]
-                              7                    15 ...     vector_resized[7]     
+/* input_matrix layout */
+ 0  8 16 24 32 40 48 56
+ 1  9 17 25 33 41 49 57
+ 2 10 18 26 34 42 50 58
+ 3 11 19 27 35 43 51 59
+ 4 12 20 28 36 44 52 60
+ 5 13 21 29 37 45 53 61
+ 6 14 22 30 38 46 54 62
+ 7 15 23 31 39 47 55 63
 ```
 
 Note that without the resizing of the `extent` the second row of the matrix would start with the element `57` instead of `1` and memory outside the matrix would be erroneously referenced after it.
