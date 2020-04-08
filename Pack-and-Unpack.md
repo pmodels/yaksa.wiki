@@ -285,7 +285,7 @@ unpack_buf=
 56 57 58 59  0  0  0  0
 ```
 
-## Indexed
+## Indexed Layout
 The following code shows how to pack and unpack using the indexed layout and the input matrix used in previous examples.
 
 ```c
