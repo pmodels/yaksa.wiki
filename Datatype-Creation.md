@@ -170,7 +170,7 @@ int main()
     struct point {
         int  x;
         char y;
-    };
+    } __attribute__((packed)); /* avoid padding */
     struct point input_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
@@ -180,24 +180,24 @@ int main()
        {5,0}, {5,1}, {5,2}, {5,3}, {5,4}, {5,5}, {5,6}, {5,7},
        {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
        {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
-    yaksa_type_t x_type;
+    yaksa_type_t hvector;
 
     intptr_t point_size = sizeof(struct point);
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hvector(64, 1, point_size, YAKSA_TYPE__INT, &x_type);
+    rc = yaksa_create_hvector(64, 1, point_size, YAKSA_TYPE__INT, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(x_type);
+    yaksa_free(hvector);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The following example shows the layout when the `x_type` datatype is applied to the `input_matrix`:
+The following example shows the layout when the `hvector` datatype is applied to the `input_matrix`:
 
 ```c
 /* input_matrix layout */
@@ -311,7 +311,7 @@ int main()
     struct point {
         int  x;
         char y;
-    };
+    } __attribute__((packed)); /* avoid padding */
     struct point input_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
@@ -459,7 +459,7 @@ int main()
     struct point {
         int  x;
         char y;
-    };
+    } __attribute__((packed)); /* avoid padding */
     struct point input_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
