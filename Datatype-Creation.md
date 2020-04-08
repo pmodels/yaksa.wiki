@@ -484,7 +484,7 @@ int main()
        {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
        {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
     intptr_t point_size = sizeof(struct point);
-    yaksa_type_t indexed;
+    yaksa_type_t hindexed;
     int array_of_blocklengths[7] = {
         1,
         2, 2, 
