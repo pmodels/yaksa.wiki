@@ -1,3 +1,4 @@
+* [Overview](#overview)
 * [API](#api)
   * [yaksa_ipack](#yaksa_ipack)
   * [yaksa_iunpack](#yaksa_iunpack)
@@ -11,12 +12,20 @@
   * [Resized Layout](#resized-layout)
   * [Partial Pack and Unpack](#partial-pack-and-unpack)
 
+# Overview
+This document presents the pack and unpack APIs provided by Yaksa and showcases them using some simple example from [Creating New Datatypes](https://github.com/pmodels/yaksa/wiki/Creating-New-Datatypes). These APIs have non-blocking semantics and return a request object that can be used to test on progress of these operations of the wait for their completion (see apposite APIs that follow). The reason for having non-blocking semantics is that some target architectures, such as GPUs, allow data to be transferred asynchronously (without the intervention of the CPU). Besides this, the APIs also allow for partial pack and unpack. Some example of when this feature is useful is given in the rest of the document.
+
 # API
 ## yaksa_ipack()
 ```c
-int yaksa_ipack(const void *inbuf, uintptr_t incount, yaksa_type_t type,
-                uintptr_t inoffset, void *outbuf, uintptr_t max_pack_bytes,
-                uintptr_t *actual_pack_bytes, yaksa_request_t *request)
+int yaksa_ipack(const void      * inbuf,
+                uintptr_t         incount,
+                yaksa_type_t      type,
+                uintptr_t         inoffset,
+                void            * outbuf,
+                uintptr_t         max_pack_bytes,
+                uintptr_t       * actual_pack_bytes,
+                yaksa_request_t * request)
 ```
 
 * Pack the data represented by (incount, type) tuple into a contiguous buffer
@@ -35,9 +44,13 @@ int yaksa_ipack(const void *inbuf, uintptr_t incount, yaksa_type_t type,
 
 ## yaksa_iunpack()
 ```c
-int yaksa_iunpack(const void *inbuf, uintptr_t insize, void *outbuf,
-                  uintptr_t outcount, yaksa_type_t type, uintptr_t outoffset,
-                  yaksa_request_t *request)
+int yaksa_iunpack(const void      * inbuf,
+                  uintptr_t         insize,
+                  void            * outbuf,
+                  uintptr_t         outcount,
+                  yaksa_type_t      type,
+                  uintptr_t         outoffset,
+                  yaksa_request_t * request)
 ```
 
 * Unpack data from a contiguous buffer into a buffer represented by the (incount, type) touple
@@ -67,7 +80,8 @@ int yaksa_request_wait(yaksa_request_t request)
 
 ## yaksa_request_test()
 ```c
-int yaksa_request_test(yaksa_request_t request, int *completed)
+int yaksa_request_test(yaksa_request_t   request,
+                       int             * completed)
 ```
 * Test to see if a request has completed
 * Parameters
