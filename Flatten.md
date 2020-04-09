@@ -1,13 +1,18 @@
+* [Overview](#overview)
 * [API](#api)
   * [yaksa_flatten_size](#yaksa_flatten_size)
   * [yaksa_flatten](#yaksa_flatten)
   * [yaksa_unflatten](#yaksa_unflatten)
 * [Examples](#examples)
 
+# Overview
+In some cases the datatype layout might need to be transferred to another process that performs the unpacking of the receive buffer into the final destination buffer. This is the case, for example, when using MPI one-sided communication such as `MPI_Put` or `MPI_Accumulate`. One possibility is to convert the origin datatype into an iovec representation and transfer this to the target of the RMA operation. However, as already said when discussing the I/O vector APIs, the I/O vector representation might not always be the best from a performance standpoint. In these cases it is best to transfer the datatype directly. This can be achieved by flattening the datatype representation (tree) into a linear array of bytes inside a buffer.
+
 # API
 ## yaksa_flatten_size()
 ```c
-int yaksa_flatten_size(yaksa_type_t type, uintptr_t *flattened_type_size)
+int yaksa_flatten_size(yaksa_type_t   type,
+                       uintptr_t    * flattened_type_size)
 ```
 
 * Number of bytes that a flattened representation of the datatype would take
@@ -20,7 +25,8 @@ int yaksa_flatten_size(yaksa_type_t type, uintptr_t *flattened_type_size)
 
 ## yaksa_flatten()
 ```c
-int yaksa_flatten(yaksa_type_t type, void *flattened_type)
+int yaksa_flatten(yaksa_type_t   type,
+                  void         * flattened_type)
 ```
 
 * Flatten the datatype into a form that can be sent to other processes in a multiprocessor environment
@@ -45,7 +51,7 @@ int yaksa_unflatten(yaksa_type_t *type, const void *flattened_type)
   * On error, a non-zero error code is returned.
 
 # Examples
-In some cases the datatype layout might need to be transferred to another process that performs the unpacking of the receive buffer into the final destination buffer. This is the case, for example, when using MPI one-sided communication such as `MPI_Put` or `MPI_Accumulate`. One possibility is to convert the origin datatype into an iovec representation and transfer this to the target of the RMA operation. However, as already said when discussing the I/O vector APIs, the I/O vector representation might not always be the best from a performance standpoint. In these cases it is best to transfer the datatype directly. This can be achieved by flattening the datatype representation (tree) into a linear array of bytes inside a buffer. The following code shows how this can be achieved using Yaksa flatten/unflatten APIs.
+The following code shows how this can be achieved using Yaksa flatten/unflatten APIs.
 
 ```c
 #include <yaksa.h>
