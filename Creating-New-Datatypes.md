@@ -139,7 +139,7 @@ int main()
 }
 ```
 
-The created `vector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers. The same layout can also be obtained using `yaksa_create_hvector` by replacing the number of bytes in the stride with its number of bytes (i.e. 32). The `vector` layout covers all the elements of any of the columns in `input_matrix`. The following example shows the layout when it is applied to the beginning of `input_matrix` (the second column could be selected by applying the layout to `input_matrix + sizeof(int)`):
+The created `vector` layout contains 8 blocks, each made of 1 signed integer and with a distance between the first elements of two consecutive blocks of 8 signed integers. The same layout can also be obtained using `yaksa_create_hvector` by replacing the number of bytes in the stride with its number of bytes (i.e. 32). The `vector` layout covers all the elements of any of the columns in `input_matrix`. The following example shows the layout when it is applied to the beginning of `input_matrix` (the second column could be selected by applying the layout to `input_matrix + 1`):
 
 ```c
 /* input_matrix layout */      /* input_matrix + 4 layout */
