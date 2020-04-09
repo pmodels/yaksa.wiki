@@ -1,3 +1,4 @@
+* [Overview](#overview)
 * [API](#api)
   * [yaksa_iov_len](#yaksa_iov_len)
   * [yaksa_iov](#yaksa_iov)
@@ -5,10 +6,15 @@
   * [Iov Create](#Iov-create)
   * [Partitioned Iov Create](#partitioned-iov-create)
 
+# Overview
+The I/O vector representation is useful when packing becomes expensive. This happens when the amount of data to be packed is high and the memory copy cost becomes substantial compared with the cost of directly accessing single blocks of data in the buffer. Thus, if the data layout is characterized by large blocks of contiguous data, I/O vectors become a more viable representation. On the contrary, if blocks are small and there are many of them packing might be a more suitable strategy. Similarly to pack and unpack, I/O vector APIs also allows for partial datatype processing, as showcased by some example in the following. 
+
 # API
 ## yaksa_iov_len()
 ```c
-int yaksa_iov_len(uintptr_t count, yaksa_type_t type, uintptr_t *iov_len)
+int yaksa_iov_len(uintptr_t      count,
+                  yaksa_type_t   type,
+                  uintptr_t    * iov_len)
 ```
 
 * Get the number of contiguous segments in the (count, type) tuple
@@ -22,9 +28,13 @@ int yaksa_iov_len(uintptr_t count, yaksa_type_t type, uintptr_t *iov_len)
 
 ## yaksa_iov()
 ```c
-int yaksa_iov(const char *buf, uintptr_t count, yaksa_type_t type,
-              uintptr_t iov_offset, struct iovec *iov, uintptr_t max_iov_len,
-              uintptr_t *actual_iov_len)
+int yaksa_iov(const char   * buf,
+              uintptr_t      count,
+              yaksa_type_t   type,
+              uintptr_t      iov_offset,
+              struct iovec * iov,
+              uintptr_t      max_iov_len,
+              uintptr_t    * actual_iov_len)
 ```
 
 * Convert the (count, type) tuple into an I/O vector (array of base pointer/length structure)
@@ -42,9 +52,7 @@ int yaksa_iov(const char *buf, uintptr_t count, yaksa_type_t type,
 
 # Examples
 ## Iov Create
-The I/O vector representation is useful when packing becomes expensive. This happens when the amount of data to be packed is high and the memory copy cost becomes substantial compared with the cost of directly accessing single blocks of data in the buffer. Thus, if the data layout is characterized by large blocks of contiguous data I/O vectors become a more viable representation. On the contrary, if blocks are small and there are many of them packing might be a more suitable strategy.
-
-The following example shows how to get the I/O vector representation for the Hindex Block datatype defined on the input matrix used in previous examples (refer to [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation))
+The following example shows how to get the I/O vector representation for the Hindexed Block datatype defined on the input matrix used in previous examples (refer to [Datatype Creation](https://github.com/pmodels/yaksa/wiki/Datatype-Creation))
 
 ```c
 #include <yaksa.h>
@@ -105,7 +113,7 @@ iov_elem[7] => iov_len = 4; iov_base = [56 57 58 59]
 ```
 
 ## Partitioned Iov Create
-I/O vectors can also be used with file I/O scatter/gather APIs, such as POSIX `readv` and `writev`. Latest POSIX versions pose a limit of 1024 on the number of iov that can be passed to such APIs. For this reason `yaksa_iov` also allows for the possibility of creating iov representations for parts of the input layout. One such example, using the previous layout, is following shown.
+I/O vectors can also be used with file I/O scatter/gather APIs, such as POSIX `readv` and `writev` [readv](http://man7.org/linux/man-pages/man2/readv.2.html "POSIX readv API"). Latest POSIX versions pose a limit of 1024 on the number of iov that can be passed to such APIs. For this reason `yaksa_iov` also allows for the possibility of creating iov representations for parts of the input layout. One such example, using the previous layout, is following shown.
 
 ```c
 #include <yaksa.h>
@@ -165,4 +173,3 @@ iov_elem[1] => iov_len = 4; iov_base = [40 41 42 43]
 iov_elem[2] => iov_len = 4; iov_base = [48 49 50 51]
 iov_elem[3] => iov_len = 4; iov_base = [56 57 58 59]
 ```
-
