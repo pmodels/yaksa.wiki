@@ -113,7 +113,7 @@ iov_elem[7] => iov_len = 4; iov_base = [56 57 58 59]
 ```
 
 ## Partitioned Iov Create
-I/O vectors can also be used with file I/O scatter/gather APIs, such as POSIX `readv` and `writev` [readv](http://man7.org/linux/man-pages/man2/readv.2.html "POSIX readv API"). Latest POSIX versions pose a limit of 1024 on the number of iov that can be passed to such APIs. For this reason `yaksa_iov` also allows for the possibility of creating iov representations for parts of the input layout. One such example, using the previous layout, is following shown.
+I/O vectors can also be used with file I/O scatter/gather APIs, such as POSIX [readv](http://man7.org/linux/man-pages/man2/readv.2.html "POSIX readv API") and [writev](http://man7.org/linux/man-pages/man2/writev.2.html "POSIX writev API"). Latest POSIX versions pose a limit of 1024 on the number of iov that can be passed to such APIs. For this reason `yaksa_iov` also allows for the possibility of creating iov representations for parts of the input layout. One such example, using the previous layout, is following shown.
 
 ```c
 #include <yaksa.h>
