@@ -182,11 +182,11 @@ The "h" in hvector stands for heterogeneous and refers to the fact that the stri
 int main()
 {
     int rc;
-    struct point {
-        int  x;
-        char y;
-    } __attribute__((packed)); /* avoid padding */
-    struct point input_matrix[64] = {
+    struct pair {
+        long x;
+        int  y;
+    };
+    struct pair pair_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
        {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
@@ -197,12 +197,12 @@ int main()
        {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
     yaksa_type_t hvector;
 
-    intptr_t point_size = sizeof(struct point);
+    intptr_t pair_size = sizeof(struct pair);
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hvector(64, 1, point_size, YAKSA_TYPE__INT, &hvector);
+    rc = yaksa_create_hvector(64, 1, pair_size, YAKSA_TYPE__LONG, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hvector);
@@ -212,10 +212,10 @@ int main()
 }
 ```
 
-The following example shows the layout when the `hvector` datatype is applied to the `input_matrix`:
+The following example shows the layout when the `hvector` datatype is applied to the `pair_matrix`:
 
 ```c
-/* input_matrix layout */
+/* pair_matrix layout */
  0  0  0  0  0  0  0  0
  1  1  1  1  1  1  1  1
  2  2  2  2  2  2  2  2
@@ -300,8 +300,6 @@ The `indx_block` layout covers the following elements in `input_matrix`:
  56 57 58 59  x  x  x  x
 ```
 
-The same layout can also be obtained using `yaksa_create_hindexed_block()` by expressing the displacement array in bytes instead of base type elements.
-
 ## yaksa_create_hindexed_block()
 ```c
 int yaksa_create_hindexed_block(int              count,
@@ -331,11 +329,11 @@ Similarly to the previously described hvector datatype, the hindexed block datat
 int main()
 {
     int rc;
-    struct point {
-        int  x;
-        char y;
-    } __attribute__((packed)); /* avoid padding */
-    struct point input_matrix[64] = {
+    struct pair {
+        long x;
+        int  y;
+    };
+    struct pair pair_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
        {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
@@ -345,15 +343,16 @@ int main()
        {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
        {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
     yaksa_type_t hindx_block;
-    intptr_t point_size = sizeof(struct point);
+    intptr_t pair_size = sizeof(struct pair);
     intptr_t array_of_displacements[8] = {
-        4  * point_size, 12 * point_size, 20 * point_size, 28 * point_size,
-        32 * point_size, 40 * point_size, 48 * point_size, 56 * point_size};
+        4  * pair_size, 12 * pair_size, 20 * pair_size, 28 * pair_size,
+        32 * pair_size, 40 * pair_size, 48 * pair_size, 56 * pair_size};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
+    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements,
+                                     YAKSA_TYPE__LONG_INT,
                                      &hindx_block);
     assert(rc == YAKSA_SUCCESS);
 
@@ -364,18 +363,18 @@ int main()
 }
 ```
 
-The following example shows the layout when it is applied to the beginning of `input_matrix`:
+The following example shows the layout when it is applied to the beginning of `pair_matrix`:
 
 ```c
-/* input_matrix layout */
- x  x  x  x  0  0  0  0
- x  x  x  x  1  1  1  1
- x  x  x  x  2  2  2  2
- x  x  x  x  3  3  3  3
- 4  4  4  4  x  x  x  x
- 5  5  5  5  x  x  x  x
- 6  6  6  6  x  x  x  x
- 7  7  7  7  x  x  x  x
+/* pair_matrix layout */
+ (x,x) (x,x) (x,x) (x,x) (0,4) (0,5) (0,6) (0,7)
+ (x,x) (x,x) (x,x) (x,x) (1,4) (1,5) (1,6) (1,7)
+ (x,x) (x,x) (x,x) (x,x) (2,4) (2,5) (2,6) (2,7)
+ (x,x) (x,x) (x,x) (x,x) (3,4) (3,5) (3,6) (3,7)
+ (4,0) (4,1) (4,2) (4,3) (x,x) (x,x) (x,x) (x,x)
+ (5,0) (5,1) (5,2) (5,3) (x,x) (x,x) (x,x) (x,x)
+ (6,0) (6,1) (6,2) (6,3) (x,x) (x,x) (x,x) (x,x)
+ (7,0) (7,1) (7,2) (7,3) (x,x) (x,x) (x,x) (x,x)
 ```
 
 ## yaksa_create_indexed()
@@ -487,11 +486,11 @@ Similarly to the previously described hvector and hindexed block datatypes, the 
 int main()
 {
     int rc;
-    struct point {
-        int  x;
-        char y;
-    } __attribute__((packed)); /* avoid padding */
-    struct point input_matrix[64] = {
+    struct pair {
+        long x;
+        int  y;
+    };
+    struct pair pair_matrix[64] = {
        {0,0}, {0,1}, {0,2}, {0,3}, {0,4}, {0,5}, {0,6}, {0,7},
        {1,0}, {1,1}, {1,2}, {1,3}, {1,4}, {1,5}, {1,6}, {1,7},
        {2,0}, {2,1}, {2,2}, {2,3}, {2,4}, {2,5}, {2,6}, {2,7},
@@ -500,22 +499,22 @@ int main()
        {5,0}, {5,1}, {5,2}, {5,3}, {5,4}, {5,5}, {5,6}, {5,7},
        {6,0}, {6,1}, {6,2}, {6,3}, {6,4}, {6,5}, {6,6}, {6,7},
        {7,0}, {7,1}, {7,2}, {7,3}, {7,4}, {7,5}, {7,6}, {7,7}};
-    intptr_t point_size = sizeof(struct point);
+    intptr_t pair_size = sizeof(struct point);
     yaksa_type_t hindexed;
     int array_of_blocklengths[7] = {
         1,
         2, 2, 
         4, 4, 4, 4};
     intptr_t array_of_displacements[7] = {
-        9  * point_size,
-        18 * point_size, 26 * point_size,
-        36 * point_size, 44 * point_size, 52 * point_size, 60 * point_size};
+        9  * pair_size,
+        18 * pair_size, 26 * pair_size,
+        36 * pair_size, 44 * pair_size, 52 * pair_size, 60 * pair_size};
 
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
     rc = yaksa_create_hindexed(7, array_of_blocklengths, array_of_displacements, 
-                               YAKSA_TYPE__INT, &hindexed);
+                               YAKSA_TYPE__LONG_INT, &hindexed);
     assert(rc == YAKSA_SUCCESS);
 
     yaksa_free(hindexed);
@@ -525,18 +524,18 @@ int main()
 }
 ```
 
-The following example shows the layout when it is applied to the beginning of `input_matrix`:
+The following example shows the layout when it is applied to the beginning of `pair_matrix`:
 
 ```c
-/* input_matrix layout */
- x  x  x  x  x  x  x  x
- x  1  x  x  x  x  x  x
- x  x  2  2  x  x  x  x
- x  x  3  3  x  x  x  x
- x  x  x  x  4  4  4  4
- x  x  x  x  5  5  5  5
- x  x  x  x  6  6  6  6
- x  x  x  x  7  7  7  7
+/* pair_matrix layout */
+ (x,x) (x,x) (x,x) (x,x) (x,x) (x,x) (x,x) (x,x)
+ (x,x) (1,1) (x,x) (x,x) (x,x) (x,x) (x,x) (x,x)
+ (x,x) (x,x) (2,2) (2,3) (x,x) (x,x) (x,x) (x,x)
+ (x,x) (x,x) (3,2) (3,3) (x,x) (x,x) (x,x) (x,x)
+ (x,x) (x,x) (x,x) (x,x) (4,4) (4,5) (4,6) (4,7)
+ (x,x) (x,x) (x,x) (x,x) (5,4) (5,5) (5,6) (5,7)
+ (x,x) (x,x) (x,x) (x,x) (6,4) (5,5) (6,6) (6,7)
+ (x,x) (x,x) (x,x) (x,x) (7,4) (5,5) (7,6) (7,7)
 ```
 
 ## yaksa_create_struct()
