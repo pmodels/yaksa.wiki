@@ -42,6 +42,8 @@ int yaksa_ipack(const void      * inbuf,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 ## yaksa_iunpack()
 ```c
 int yaksa_iunpack(const void      * inbuf,
@@ -65,6 +67,8 @@ int yaksa_iunpack(const void      * inbuf,
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
+
+***
 
 ## yaksa_request_wait()
 ```c
