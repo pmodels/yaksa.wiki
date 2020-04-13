@@ -82,6 +82,8 @@ int yaksa_request_wait(yaksa_request_t request)
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
+***
+
 ## yaksa_request_test()
 ```c
 int yaksa_request_test(yaksa_request_t   request,
