@@ -4,7 +4,7 @@
 * [Utility Functions](https://github.com/pmodels/yaksa/wiki/Utility-Functions)
 * [Creating New Datatypes](https://github.com/pmodels/yaksa/wiki/Creating-New-Datatypes)
 * [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack)
-* [I/O Vector](https://github.com/pmodels/yaksa/wiki/IOVEC)
+* [I/O Vector](https://github.com/pmodels/yaksa/wiki/IO-Vector)
 * [Flatten and Unflatten](https://github.com/pmodels/yaksa/wiki/Flatten)
 
 ### Developer Documentation
