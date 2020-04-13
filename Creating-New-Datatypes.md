@@ -35,7 +35,7 @@ int yaksa_create_contig(int            count,
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
 
----
+#
 
 The following example showcases the use `yaksa_create_contig` API to create a new contig layout.
 
