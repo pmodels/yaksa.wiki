@@ -56,8 +56,8 @@ int main()
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t contig;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_contig(64, YAKSA_TYPE__INT, &contig);
     assert(rc == YAKSA_SUCCESS);
@@ -130,8 +130,8 @@ int main()
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t vector;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
@@ -199,8 +199,8 @@ int main()
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t hvector;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_hvector(8, 1, 8 * sizeof(int), YAKSA_TYPE__INT,
                                    &hvector);
@@ -275,8 +275,8 @@ int main()
         4 , 12, 20, 28,
         32, 40, 48, 56};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_indexed_block(8, 4, array_of_displacements,
                                          YAKSA_TYPE__INT, &indx_block);
@@ -348,8 +348,8 @@ int main()
         4  * sizeof(int), 12 * sizeof(int), 20 * sizeof(int), 28 * sizeof(int),
         32 * sizeof(int), 40 * sizeof(int), 48 * sizeof(int), 56 * sizeof(int)};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_hindexed_block(8, 4, array_of_displacements,
                                           YAKSA_TYPE__INT, &hindx_block);
@@ -427,8 +427,8 @@ int main()
         18, 26,
         36, 44, 52, 60};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_indexed(7, array_of_blocklengths, array_of_displacements, 
                                    YAKSA_TYPE__INT, &indexed);
@@ -508,8 +508,8 @@ int main()
         18 * sizeof(int), 26 * sizeof(int),
         36 * sizeof(int), 44 * sizeof(int), 52 * sizeof(int), 60 * sizeof(int)};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_indexed(7, array_of_blocklengths, array_of_displacements, 
                                    YAKSA_TYPE__INT, &hindexed);
@@ -582,8 +582,8 @@ int main()
         (sizeof(char) * 6) + (sizeof(int) * 3),
         (sizeof(char) * 6) + (sizeof(int) * 3) + (sizeof(long) * 2)};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_struct(4, array_of_blocklengths, array_of_displacements, 
                                   array_of_types, &str);
@@ -659,8 +659,8 @@ int main()
     int array_of_starts[2] = {4, 4};
     yaksa_subarray_order_e order = YAKSA_SUBARRAY_ORDER__C;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
+                                             library must be initialized */
 
     rc = yaksa_type_create_subarray(ndims, array_of_sizes, array_of_subsizes, 
                                     array_of_starts, order, YAKSA_TYPE__INT, 
@@ -733,7 +733,7 @@ int main()
     yaksa_type_t vector_resized;
     yaksa_type_t transpose;
 
-    yaksa_init();
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* create a vector datatype for the elements in the matrix. The 
      * layout has 8 blocks (as the # of elements in a column), 1
@@ -790,7 +790,7 @@ int main()
     yaksa_type_t vector;
     yaksa_type_t hvector;
 
-    yaksa_init();
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     rc = yaksa_type_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
