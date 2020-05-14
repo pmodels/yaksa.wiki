@@ -114,8 +114,7 @@ int main()
     int unpack_buf[64];
     yaksa_type_t contig;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -140,7 +139,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(contig);
+    yaksa_type_free(contig);
 
     yaksa_finalize();
     return 0;
@@ -175,8 +174,7 @@ int main()
     int unpack_buf[64];
     yaksa_type_t vector;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -203,7 +201,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(vector);
+    yaksa_type_free(vector);
 
     yaksa_finalize();
     return 0;
@@ -248,8 +246,7 @@ int main()
     int unpack_buf[64];
     yaksa_type_t indx_block;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -274,7 +271,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(indx_block);
+    yaksa_type_free(indx_block);
 
     yaksa_finalize();
     return 0;
@@ -319,8 +316,7 @@ int main()
     int unpack_buf[64];
     yaksa_type_t indexed;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -345,7 +341,7 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(indexed);
+    yaksa_type_free(indexed);
 
     yaksa_finalize();
     return 0;
@@ -392,8 +388,7 @@ int main()
     yaksa_type_t vector_resized;
     yaksa_type_t transpose;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -418,9 +413,9 @@ int main()
     rc = yaksa_request_wait(request);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(vector);
-    yaksa_free(vector_resized);
-    yaksa_free(transpose);
+    yaksa_type_free(vector);
+    yaksa_type_free(vector_resized);
+    yaksa_type_free(transpose);
 
     yaksa_finalize();
     return 0;
@@ -467,8 +462,7 @@ int main()
     int unpack_buf[64];
     yaksa_type_t indx_block;
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -496,7 +490,7 @@ int main()
         assert(rc == YAKSA_SUCCESS);
     }
 
-    yaksa_free(indx_block);
+    yaksa_type_free(indx_block);
 
     yaksa_finalize();
     return 0;
