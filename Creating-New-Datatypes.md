@@ -1,17 +1,17 @@
 * [Overview](#overview)
 * [API](#api)
-  * [yaksa_create_contig](#yaksa_create_contig)
-  * [yaksa_create_dup](#yaksa_create_dup)
-  * [yaksa_create_vector](#yaksa_create_vector)
-  * [yaksa_create_hvector](#yaksa_create_hvector)
-  * [yaksa_create_indexed_block](#yaksa_create_indexed_block)
-  * [yaksa_create_hindexed_block](#yaksa_create_hindexed_block)
-  * [yaksa_create_indexed](#yaksa_create_indexed)
-  * [yaksa_create_hindexed](#yaksa_create_hindexed)
-  * [yaksa_create_struct](#yaksa_create_struct)
-  * [yaksa_create_subarray](#yaksa_create_subarray)
-  * [yaksa_create_resized](#yaksa_create_resized)
-  * [yaksa_free](#yaksa_free)
+  * [yaksa_type_create_contig](#yaksa_type_create_contig)
+  * [yaksa_type_create_dup](#yaksa_type_create_dup)
+  * [yaksa_type_create_vector](#yaksa_type_create_vector)
+  * [yaksa_type_create_hvector](#yaksa_type_create_hvector)
+  * [yaksa_type_create_indexed_block](#yaksa_type_create_indexed_block)
+  * [yaksa_type_create_hindexed_block](#yaksa_type_create_hindexed_block)
+  * [yaksa_type_create_indexed](#yaksa_type_create_indexed)
+  * [yaksa_type_create_hindexed](#yaksa_type_create_hindexed)
+  * [yaksa_type_create_struct](#yaksa_type_create_struct)
+  * [yaksa_type_create_subarray](#yaksa_type_create_subarray)
+  * [yaksa_type_create_resized](#yaksa_type_create_resized)
+  * [yaksa_type_free](#yaksa_type_free)
 
 # Overview
 This document describes the APIs provided by Yaksa to create datatypes. Similarly to MPI datatypes, Yaksa defines native (or builtin) datatypes as well as derived datatypes. Native datatypes are basic building blocks that Yaksa can use to construct arbitrarily complex data layout representations using Yaksa derived datatypes.
@@ -19,11 +19,11 @@ This document describes the APIs provided by Yaksa to create datatypes. Similarl
 The document presents the datatype creation APIs and showcases examples for each of them. [Pack and Unpack](https://github.com/pmodels/yaksa/wiki/Pack-and-Unpack) shows how the layouts presented in the examples can be used with pack and unpack routines.
 
 # API
-## yaksa_create_contig()
+## yaksa_type_create_contig()
 ```c
-int yaksa_create_contig(int            count,
-                        yaksa_type_t   oldtype, 
-                        yaksa_type_t * newtype)
+int yaksa_type_create_contig(int            count,
+                             yaksa_type_t   oldtype, 
+                             yaksa_type_t * newtype)
 ```
 
 * Creates a contig layout.
@@ -37,7 +37,7 @@ int yaksa_create_contig(int            count,
 
 #
 
-The following example showcases the use `yaksa_create_contig` API to create a new contig layout.
+The following example showcases the use `yaksa_type_create_contig` API to create a new contig layout.
 
 ```c
 #include <yaksa.h>
@@ -59,10 +59,10 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_contig(64, YAKSA_TYPE__INT, &contig);
+    rc = yaksa_type_create_contig(64, YAKSA_TYPE__INT, &contig);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(contig);
+    yaksa_type_free(contig);
 
     yaksa_finalize();
     return 0;
@@ -73,10 +73,10 @@ The code snippet creates a new contig layout containing 64 signed integer elemen
 
 ***
 
-## yaksa_create_dup()
+## yaksa_type_create_dup()
 ```c
-int yaksa_create_dup(yaksa_type_t   oldtype,
-                     yaksa_type_t * newtype)
+int yaksa_type_create_dup(yaksa_type_t   oldtype,
+                          yaksa_type_t * newtype)
 ```
 
 * Create a copy of the old datatype
@@ -89,13 +89,13 @@ int yaksa_create_dup(yaksa_type_t   oldtype,
 
 ***
 
-## yaksa_create_vector()
+## yaksa_type_create_vector()
 ```c
-int yaksa_create_vector(int            count,
-                        int            blocklength,
-                        int            stride,
-                        yaksa_type_t   oldtype,
-                        yaksa_type_t * newtype)
+int yaksa_type_create_vector(int            count,
+                             int            blocklength,
+                             int            stride,
+                             yaksa_type_t   oldtype,
+                             yaksa_type_t * newtype)
 ```
 
 * Create a vector layout
@@ -111,7 +111,7 @@ int yaksa_create_vector(int            count,
 
 #
 
-The following example showcases the use `yaksa_create_vector` API to create a new vector layout.
+The following example showcases the use `yaksa_type_create_vector` API to create a new vector layout.
 
 ```c
 #include <yaksa.h>
@@ -133,10 +133,10 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
+    rc = yaksa_type_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(vector);
+    yaksa_type_free(vector);
 
     yaksa_finalize();
     return 0;
@@ -159,13 +159,13 @@ The created `vector` layout contains 8 blocks, each made of 1 signed integer and
 
 ***
 
-## yaksa_create_hvector()
+## yaksa_type_create_hvector()
 ```c
-int yaksa_create_hvector(int            count,
-                         int            blocklength,
-                         intptr_t       stride, 
-                         yaksa_type_t   oldtype,
-                         yaksa_type_t * newtype)
+int yaksa_type_create_hvector(int            count,
+                              int            blocklength,
+                              intptr_t       stride, 
+                              yaksa_type_t   oldtype,
+                              yaksa_type_t * newtype)
 ```
 * Create a hvector layout
 * Parameters
@@ -180,7 +180,7 @@ int yaksa_create_hvector(int            count,
 
 #
 
-The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. The following example showcases the use `yaksa_create_hvector` API to create a new hvector layout.
+The "h" in hvector stands for heterogeneous and refers to the fact that the stride does not have to be a multiple of the vector's base type length but can be any number of bytes. The following example showcases the use `yaksa_type_create_hvector` API to create a new hvector layout.
 
 ```c
 #include <yaksa.h>
@@ -202,10 +202,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hvector(8, 1, 8 * sizeof(int), YAKSA_TYPE__INT, &hvector);
+    rc = yaksa_type_create_hvector(8, 1, 8 * sizeof(int), YAKSA_TYPE__INT,
+                                   &hvector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hvector);
+    yaksa_type_free(hvector);
 
     yaksa_finalize();
     return 0;
@@ -230,13 +231,13 @@ A more useful example of hvector use case is shown at the end of this document t
 
 ***
 
-## yaksa_create_indexed_block()
+## yaksa_type_create_indexed_block()
 ```c
-int yaksa_create_indexed_block(int            count,
-                               int            blocklength, 
-                               const int    * array_of_displacements,
-                               yaksa_type_t   oldtype,
-                               yaksa_type_t * newtype)
+int yaksa_type_create_indexed_block(int            count,
+                                    int            blocklength, 
+                                    const int    * array_of_displacements,
+                                    yaksa_type_t   oldtype,
+                                    yaksa_type_t * newtype)
 ```
 
 * Create a block-indexed layout
@@ -252,7 +253,7 @@ int yaksa_create_indexed_block(int            count,
 
 #
 
-The following example showcases the use `yaksa_create_indexed_block` API to create a new indexed block layout.
+The following example showcases the use `yaksa_type_create_indexed_block` API to create a new indexed block layout.
 
 ```c
 #include <yaksa.h>
@@ -277,11 +278,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_indexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
-                                    &indx_block);
+    rc = yaksa_type_create_indexed_block(8, 4, array_of_displacements,
+                                         YAKSA_TYPE__INT, &indx_block);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(indx_block);
+    yaksa_type_free(indx_block);
 
     yaksa_finalize();
     return 0;
@@ -304,13 +305,13 @@ The `indx_block` layout covers the following elements in `input_matrix`:
 
 ***
 
-## yaksa_create_hindexed_block()
+## yaksa_type_create_hindexed_block()
 ```c
-int yaksa_create_hindexed_block(int              count,
-                                int              blocklength, 
-                                const intptr_t * array_of_displacements, 
-                                yaksa_type_t     oldtype,
-                                yaksa_type_t   * newtype)
+int yaksa_type_create_hindexed_block(int              count,
+                                     int              blocklength, 
+                                     const intptr_t * array_of_displacements, 
+                                     yaksa_type_t     oldtype,
+                                     yaksa_type_t   * newtype)
 ```
 * Create a block-hindexed layout
 * Parameters
@@ -350,11 +351,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_hindexed_block(8, 4, array_of_displacements, YAKSA_TYPE__INT,
-                                     &hindx_block);
+    rc = yaksa_type_create_hindexed_block(8, 4, array_of_displacements,
+                                          YAKSA_TYPE__INT, &hindx_block);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindx_block);
+    yaksa_type_free(hindx_block);
 
     yaksa_finalize();
     return 0;
@@ -377,13 +378,13 @@ The following example shows the layout when it is applied to the beginning of `i
 
 ***
 
-## yaksa_create_indexed()
+## yaksa_type_create_indexed()
 ```c
-int yaksa_create_indexed(int            count,
-                         const int      array_of_blocklengths, 
-                         const int    * array_of_displacements,
-                         yaksa_type_t   oldtype, 
-                         yaksa_type_t * newtype)
+int yaksa_type_create_indexed(int            count,
+                              const int      array_of_blocklengths, 
+                              const int    * array_of_displacements,
+                              yaksa_type_t   oldtype, 
+                              yaksa_type_t * newtype)
 ```
 
 * Create an indexed layout
@@ -399,7 +400,7 @@ int yaksa_create_indexed(int            count,
 
 #
 
-The following example showcases the use `yaksa_create_indexed` API to create a new indexed layout.
+The following example showcases the use `yaksa_type_create_indexed` API to create a new indexed layout.
 
 ```c
 #include <yaksa.h>
@@ -429,11 +430,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_indexed(7, array_of_blocklengths, array_of_displacements, 
-                              YAKSA_TYPE__INT, &indexed);
+    rc = yaksa_type_create_indexed(7, array_of_blocklengths, array_of_displacements, 
+                                   YAKSA_TYPE__INT, &indexed);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(indexed);
+    yaksa_type_free(indexed);
 
     yaksa_finalize();
     return 0;
@@ -454,17 +455,17 @@ The `indexed` layout covers the following elements in input matrix:
   x  x  x  x 60 61 62 63
 ```
 
-The same layout can also be obtained using `yaksa_create_hindexed()` by expressing the displacement array in bytes instead of base element units.
+The same layout can also be obtained using `yaksa_type_create_hindexed()` by expressing the displacement array in bytes instead of base element units.
 
 ***
 
-## yaksa_create_hindexed()
+## yaksa_type_create_hindexed()
 ```c
-int yaksa_create_hindexed(int              count,
-                          const int        array_of_blocklengths, 
-                          const intptr_t * array_of_displacements, 
-                          yaksa_type_t     oldtype,
-                          yaksa_type_t   * newtype)
+int yaksa_type_create_hindexed(int              count,
+                               const int        array_of_blocklengths, 
+                               const intptr_t * array_of_displacements, 
+                               yaksa_type_t     oldtype,
+                               yaksa_type_t   * newtype)
 ```
 
 * Create an hindexed layout
@@ -510,11 +511,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_indexed(7, array_of_blocklengths, array_of_displacements, 
-                              YAKSA_TYPE__INT, &hindexed);
+    rc = yaksa_type_create_indexed(7, array_of_blocklengths, array_of_displacements, 
+                                   YAKSA_TYPE__INT, &hindexed);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(hindexed);
+    yaksa_type_free(hindexed);
 
     yaksa_finalize();
     return 0;
@@ -537,13 +538,13 @@ The following example shows the layout when it is applied to the beginning of `i
 
 ***
 
-## yaksa_create_struct()
+## yaksa_type_create_struct()
 ```c
-int yaksa_create_struct(int                  count,
-                        const int          * array_of_blocklengths, 
-                        const intptr_t     * array_of_displacements, 
-                        const yaksa_type_t * array_of_types, 
-                        yaksa_type_t       * newtype)
+int yaksa_type_create_struct(int                  count,
+                             const int          * array_of_blocklengths, 
+                             const intptr_t     * array_of_displacements, 
+                             const yaksa_type_t * array_of_types, 
+                             yaksa_type_t       * newtype)
 ```
 
 * Create a struct layout
@@ -559,7 +560,7 @@ int yaksa_create_struct(int                  count,
 
 #
 
-The following example showcases the use `yaksa_create_struct` API to create a new struct layout.
+The following example showcases the use `yaksa_type_create_struct` API to create a new struct layout.
 
 ```c
 #include <yaksa.h>
@@ -584,11 +585,11 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_struct(4, array_of_blocklengths, array_of_displacements, 
-                             array_of_types, &str);
+    rc = yaksa_type_create_struct(4, array_of_blocklengths, array_of_displacements, 
+                                  array_of_types, &str);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(str);
+    yaksa_type_free(str);
 
     yaksa_finalize();
     return 0;
@@ -608,15 +609,15 @@ struct {
 
 ***
 
-## yaksa_create_subarray()
+## yaksa_type_create_subarray()
 ```c
-int yaksa_create_subarray(int                     ndims,
-                          const int             * array_of_sizes, 
-                          const int             * array_of_subsizes, 
-                          const int             * array_of_starts,
-                          yaksa_subarray_order_e  order, 
-                          yaksa_type_t            oldtype,
-                          yaksa_type_t          * newtype)
+int yaksa_type_create_subarray(int                     ndims,
+                               const int             * array_of_sizes, 
+                               const int             * array_of_subsizes, 
+                               const int             * array_of_starts,
+                               yaksa_subarray_order_e  order, 
+                               yaksa_type_t            oldtype,
+                               yaksa_type_t          * newtype)
 ```
 
 * Create a subarray layout
@@ -634,7 +635,7 @@ int yaksa_create_subarray(int                     ndims,
 
 #
 
-The following example showcases the use `yaksa_create_subarray` API to create a new subarray layout.
+The following example showcases the use `yaksa_type_create_subarray` API to create a new subarray layout.
 
 ```c
 #include <yaksa.h>
@@ -661,12 +662,12 @@ int main()
     yaksa_init(); /* before any yaksa API is called the library
                      must be initialized */
 
-    rc = yaksa_create_subarray(ndims, array_of_sizes, array_of_subsizes, 
-                               array_of_starts, order, YAKSA_TYPE__INT, 
-                               &subarray);
+    rc = yaksa_type_create_subarray(ndims, array_of_sizes, array_of_subsizes, 
+                                    array_of_starts, order, YAKSA_TYPE__INT, 
+                                    &subarray);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(subarray);
+    yaksa_type_free(subarray);
 
     yaksa_finalize();
     return 0;
@@ -687,16 +688,16 @@ The `subarray` layout covers the following elements in `input_matrix`:
   x  x  x  x 60 61 62 63
 ```
 
-The layout show above can also be obtained using `yaksa_create_hindexed_block` or `yaksa_create_hindexed`.
+The layout show above can also be obtained using `yaksa_type_create_hindexed_block` or `yaksa_type_create_hindexed`.
 
 ***
 
-## yaksa_create_resized()
+## yaksa_type_create_resized()
 ```c
-int yaksa_create_resized(yaksa_type_t   oldtype,
-                         intptr_t       lb,
-                         uintptr_t      extent,
-                         yaksa_type_t * newtype)
+int yaksa_type_create_resized(yaksa_type_t   oldtype,
+                              intptr_t       lb,
+                              uintptr_t      extent,
+                              yaksa_type_t * newtype)
 ```
 
 * Create a resized layout with updated lower bound and extent
@@ -738,30 +739,30 @@ int main()
      * layout has 8 blocks (as the # of elements in a column), 1
      * element per block and a stride between blocks of 8 elements
      * (the # of elements in a row) */   
-    rc = yaksa_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
+    rc = yaksa_type_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
 
     /* change the extent of the datatype from 228 to 4 bytes so that the 
      * first element of a column starts after the first element in the 
      * previous instead of the last */
-    rc = yaksa_create_resized(vector, 0, sizeof(int), &vector_resized);
+    rc = yaksa_type_create_resized(vector, 0, sizeof(int), &vector_resized);
     assert(rc == YAKSA_SUCCESS);
 
     /* create a transpose layout by lining up a number of resized
      * column layouts equal to the number of columns (i.e. 8) */
-    rc = yaksa_create_contig(8, vector_resized, &transpose);
+    rc = yaksa_type_create_contig(8, vector_resized, &transpose);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(vector);
-    yaksa_free(vector_resized);
-    yaksa_free(transpose);
+    yaksa_type_free(vector);
+    yaksa_type_free(vector_resized);
+    yaksa_type_free(transpose);
 
     yaksa_finalize();
     return 0;
 }
 ```
 
-The previous code creates a vector type representing columns in `input_matrix`. After, it resizes the `extent` of the vector type using `yaksa_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, the resulting layout for input matrix follows.
+The previous code creates a vector type representing columns in `input_matrix`. After, it resizes the `extent` of the vector type using `yaksa_type_create_resized`. The `extent` marks the end of a datatype element and the beginning of the next, thus resizing the `extent` from the original 228 bytes to 4 can make columns interleave with each other in the final `transpose` layout, the resulting layout for input matrix follows.
 
 ```c
 /* input_matrix layout */
@@ -791,14 +792,14 @@ int main()
 
     yaksa_init();
 
-    rc = yaksa_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
+    rc = yaksa_type_create_vector(8, 1, 8, YAKSA_TYPE__INT, &vector);
     assert(rc == YAKSA_SUCCESS);
 
-    rc = yaksa_create_hvector(8, 1, sizeof(int), vector, &hvector);
+    rc = yaksa_type_create_hvector(8, 1, sizeof(int), vector, &hvector);
     assert(rc == YAKSA_SUCCESS);
 
-    yaksa_free(vector);
-    yaksa_free(hvector);
+    yaksa_type_free(vector);
+    yaksa_type_free(hvector);
 
     yaksa_finalize();
     return 0;
@@ -809,9 +810,9 @@ In this example the extent of the hvector type is set to `sizeof(int)`. Thus, ev
 
 ***
 
-## yaksa_free()
+## yaksa_type_free()
 ```c
-int yaksa_free(yaksa_type_t type)
+int yaksa_type_free(yaksa_type_t type)
 ```
 
 * Free datatype
