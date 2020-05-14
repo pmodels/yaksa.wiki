@@ -25,6 +25,7 @@ int yaksa_ipack(const void      * inbuf,
                 void            * outbuf,
                 uintptr_t         max_pack_bytes,
                 uintptr_t       * actual_pack_bytes,
+                yaksa_into_t      info,
                 yaksa_request_t * request)
 ```
 
@@ -37,6 +38,7 @@ int yaksa_ipack(const void      * inbuf,
   * [out] `outbuf`: output buffer in which data is being packed
   * [in] `max_pack_bytes`: maximum number of bytes that can be packed in the output buffer
   * [out] `actual_pack_bytes`: actual number of bytes that were packed in the output buffer
+  * [in] `info`: info object object for the data being packed
   * [out] `request`: request handle associated with the operation (`YAKSA_REQUEST__NULL` if the request already completed)
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
