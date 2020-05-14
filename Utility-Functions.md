@@ -1,17 +1,17 @@
 * [Overview](#overview)
 * [API](#api)
-  * [yaksa_get_size](#yaksa_get_size)
-  * [yaksa_get_true_extent](#yaksa_get_true_extent)
-  * [yalsa_get_extent](#yaksa_get_extent)
+  * [yaksa_type_get_size](#yaksa_type_get_size)
+  * [yaksa_type_get_true_extent](#yaksa_type_get_true_extent)
+  * [yalsa_type_get_extent](#yaksa_type_get_extent)
 
 # Overview
 Editing utilities are used to extract information from datatypes. For examples, to get the size of the pack buffer for a non-contiguous datatype or the size of the buffer targeted by an unpack operation. This document describes the utility APIs in detail.
 
 # API
-## yaksa_get_size()
+## yaksa_type_get_size()
 ```c
-int yaksa_get_size(yaksa_type_t  type, 
-                   uintptr_t   * size)
+int yaksa_type_get_size(yaksa_type_t  type, 
+                        uintptr_t   * size)
 ```
 * Get the size (in number of bytes) in the datatype 
 * Parameters
@@ -39,7 +39,7 @@ int main()
    /* create datatype */
 
    uintptr_t size;
-   rc = yaksa_get_size(non_contig_type, &size);
+   rc = yaksa_type_get_size(non_contig_type, &size);
    assert(rc == YAKSA_SUCCESS);
 
    void *pack_buf = malloc(size * count);
@@ -47,7 +47,7 @@ int main()
    /* pack data from input_matrix into pack_buf */
 
    free(pack_buf);
-   yaksa_free(non_contig_type);
+   yaksa_type_free(non_contig_type);
    yaksa_finalize();
    return rc;
 }
@@ -55,11 +55,11 @@ int main()
 
 ***
 
-## yaksa_get_true_extent()
+## yaksa_type_get_true_extent()
 ```c
-int yaksa_get_true_extent(yaksa_type_t  type,
-                          intptr_t    * lb, 
-                          uintptr_t   * extent)
+int yaksa_type_get_true_extent(yaksa_type_t  type,
+                               intptr_t    * lb, 
+                               uintptr_t   * extent)
 ```
 * Get the true extent (true span) of the datatype 
 * Parameters
@@ -89,7 +89,7 @@ int main()
 
    intptr_t lb;
    uintptr_t extent;
-   rc = yaksa_get_true_extent(non_contig_type, &lb, &extent);
+   rc = yaksa_type_get_true_extent(non_contig_type, &lb, &extent);
    assert(rc == YAKSA_SUCCESS);
 
    void *unpack_buf = malloc(extent * count);
@@ -97,7 +97,7 @@ int main()
    /* unpack data from input_matrix into unpack_buf */
 
    free(unpack_buf);
-   yaksa_free(non_contig_type);
+   yaksa_type_free(non_contig_type);
    yaksa_finalize();
    return rc;
 }
@@ -105,11 +105,11 @@ int main()
 
 ***
 
-## yaksa_get_extent()
+## yaksa_type_get_extent()
 ```c
-int yaksa_get_extent(yaksa_type_t  type, 
-                     intptr_t    * lb,
-                     uintptr_t   * extent)
+int yaksa_type_get_extent(yaksa_type_t  type, 
+                          intptr_t    * lb,
+                          uintptr_t   * extent)
 ```
 * Get the extent (span) of the datatype
 * Parameters
@@ -139,9 +139,9 @@ int main()
 
    intptr_t lb, true_lb;
    uintptr_t extent, true_extent;
-   rc = yaksa_get_extent(non_contig_type, &lb, &extent);
+   rc = yaksa_type_get_extent(non_contig_type, &lb, &extent);
    assert(rc == YAKSA_SUCCESS);
-   rc = yaksa_get_true_extent(non_contig_type, &true_lb, &true_extent);
+   rc = yaksa_type_get_true_extent(non_contig_type, &true_lb, &true_extent);
    assert(rc == YAKSA_SUCCESS);
 
    int size = (extent * count) + true_extent - extent;
@@ -150,7 +150,7 @@ int main()
    /* unpack data from input_matrix into unpack_buf */
 
    free(unpack_buf);
-   yaksa_free(non_contig_type);
+   yaksa_type_free(non_contig_type);
    yaksa_finalize();
    return rc;
 }
