@@ -76,8 +76,7 @@ int main()
         sizeof(int) * 4 , sizeof(int) * 12, sizeof(int) * 20, sizeof(int) * 28,
         sizeof(int) * 32, sizeof(int) * 40, sizeof(int) * 48, sizeof(int) * 56};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -93,7 +92,7 @@ int main()
     assert(rc == YAKSA_SUCCESS);
 
     free(iov_elem);
-    yaksa_free(hindx_block);
+    yaksa_type_free(hindx_block);
 
     yaksa_finalize();
     return 0;
@@ -129,8 +128,7 @@ int main()
         sizeof(int) * 4 , sizeof(int) * 12, sizeof(int) * 20, sizeof(int) * 28,
         sizeof(int) * 32, sizeof(int) * 40, sizeof(int) * 48, sizeof(int) * 56};
 
-    yaksa_init(); /* before any yaksa API is called the library
-                     must be initialized */
+    yaksa_init(YAKSA_INIT_ATTR__DEFAULT);
 
     /* For layout creation see corresponding example */
 
@@ -151,7 +149,7 @@ int main()
     }
 
     free(iov_elem);
-    yaksa_free(hindx_block);
+    yaksa_type_free(hindx_block);
 
     yaksa_finalize();
     return 0;
