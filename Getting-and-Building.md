@@ -18,9 +18,9 @@ This will create a yaksa directory in your `$PWD` that contains a completely fun
 You can see the branches it contains using:
 
     $ git branch -a
-    * master
-      remotes/yaksa/HEAD -> yaksa/master
-      remotes/yaksa/master
+    * main
+      remotes/yaksa/HEAD -> yaksa/main
+      remotes/yaksa/main
 
 # Setting up the build environment
 The git repository does not contain any of the "derived" files, including `configure` scripts and `Makefile`s. To build these, run
