@@ -113,9 +113,9 @@ int yaksa_type_get_extent(yaksa_type_t  type,
 ```
 * Get the extent (span) of the datatype
 * Parameters
-  * [in] `type`: the datatype whose extent is being requested
-  * [out] `lb`: the lower bound of the datatype (only used to calculate the extent; does not change where the buffer points to)
-  * [out] `extent`: the extent of the datatype (represents the distance between the lowest and highest points of the datatype. Can be larger than the true extent of the datatype for subarrays or if the lb and ub values were modified by creating a resized datatype)
+  * [in] `type`: The datatype whose extent is being requested
+  * [out] `lb`: The lower bound of the datatype (only used to calculate the extent; does not change where the buffer points to)
+  * [out] `extent`: The extent of the datatype (represents the distance between the lowest and highest points of the datatype. Can be larger than the true extent of the datatype for subarrays or if the lb and ub values were modified by creating a resized datatype)
 * Returned values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
