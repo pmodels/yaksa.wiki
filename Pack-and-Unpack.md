@@ -26,20 +26,22 @@ int yaksa_ipack(const void      * inbuf,
                 uintptr_t         max_pack_bytes,
                 uintptr_t       * actual_pack_bytes,
                 yaksa_into_t      info,
+                yaksa_op_t        op,
                 yaksa_request_t * request)
 ```
 
 * Pack the data represented by (incount, type) tuple into a contiguous buffer
 * Parameters
-  * [in] `inbuf`: input buffer from which data is being packed
-  * [in] `incount`: number of elements of the datatype representing the layout
-  * [in] `type`: datatype representing the layout
-  * [in] `inoffset`: number of bytes to skip from the layout represented by the (incount, type) tuple
-  * [out] `outbuf`: output buffer in which data is being packed
-  * [in] `max_pack_bytes`: maximum number of bytes that can be packed in the output buffer
-  * [out] `actual_pack_bytes`: actual number of bytes that were packed in the output buffer
-  * [in] `info`: info object object for the data being packed
-  * [out] `request`: request handle associated with the operation (`YAKSA_REQUEST__NULL` if the request already completed)
+  * [in] `inbuf`: I nput buffer from which data is being packed
+  * [in] `incount`: Number of elements of the datatype representing the layout
+  * [in] `type`: Datatype representing the layout
+  * [in] `inoffset`: Number of bytes to skip from the layout represented by the (incount, type) tuple
+  * [out] `outbuf`: Output buffer in which data is being packed
+  * [in] `max_pack_bytes`: Maximum number of bytes that can be packed in the output buffer
+  * [out] `actual_pack_bytes`: Actual number of bytes that were packed in the output buffer
+  * [in] `info`: Info object object for the data being packed
+  * [in] 'op': 
+  * [out] `request`: Request handle associated with the operation (`YAKSA_REQUEST__NULL` if the request already completed)
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
@@ -54,18 +56,24 @@ int yaksa_iunpack(const void      * inbuf,
                   uintptr_t         outcount,
                   yaksa_type_t      type,
                   uintptr_t         outoffset,
+                  uintptr_t       * actual_unpack_bytes,
+                  yaksa_info_t      info,
+                  yaksa_op_t        op,
                   yaksa_request_t * request)
 ```
 
-* Unpack data from a contiguous buffer into a buffer represented by the (incount, type) touple
+* Unpack data from a contiguous buffer into a buffer represented by the (incount, type) tuple
 * Parameters
-  * [in] `inbuf`: input buffer from which data is being unpacked
-  * [in] `insize`: number of bytes in the input buffer
-  * [out] `outbuf`: output buffer into which data is being unpacked
-  * [out] `outcount`: number of elements of the data representing the layout
-  * [in] `type`: datatype representing the layout
-  * [out] `outoffset`: number of bytes to skip from the layout represented by the (incount, type) tuple
-  * [out] `request`: request handle associated with the operation (`YAKSA_REQUEST__NULL` if the request already completed)
+  * [in] `inbuf`: Input buffer from which data is being unpacked
+  * [in] `insize`: Number of bytes in the input buffer
+  * [out] `outbuf`: Output buffer into which data is being unpacked
+  * [out] `outcount`: Number of elements of the data representing the layout
+  * [in] `type`: Datatype representing the layout
+  * [out] `outoffset`: Number of bytes to skip from the layout represented by the (incount, type) tuple
+  * [out] `actual_unpack_bytes`: Actual number of bytes that were unpacked into the output buffer
+  * [in] `info`: Info hint to apply
+  * [in] `op`: 
+  * [out] `request`: Request handle associated with the operation (`YAKSA_REQUEST__NULL` if the request already completed)
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
@@ -79,7 +87,7 @@ int yaksa_request_wait(yaksa_request_t request)
 
 * Wait till a request has completed
 * Parameters
-  * [in] `request`: the request object that needs to be waited up on
+  * [in] `request`: The request object that needs to be waited up on
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
@@ -93,8 +101,8 @@ int yaksa_request_test(yaksa_request_t   request,
 ```
 * Test to see if a request has completed
 * Parameters
-  * [in] `request`: the request object that needs to be tested
-  * [out] `completed`: flag to tell the caller whether the request object has completed
+  * [in] `request`: The request object that needs to be tested
+  * [out] `completed`: Flag to tell the caller whether the request object has completed
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
