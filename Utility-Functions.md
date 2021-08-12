@@ -15,8 +15,8 @@ int yaksa_type_get_size(yaksa_type_t  type,
 ```
 * Get the size (in number of bytes) in the datatype 
 * Parameters
-  * [in] `type`: the datatype whose size is being requested
-  * [out] `size`: the size of the datatype
+  * [in] `type`: The datatype whose size is being requested
+  * [out] `size`: The size of the datatype
 * Returned values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
@@ -63,9 +63,9 @@ int yaksa_type_get_true_extent(yaksa_type_t  type,
 ```
 * Get the true extent (true span) of the datatype 
 * Parameters
-  * [in] `type`: the datatype whose extent is being requested
-  * [out] `lb`: the lower bound of the datatype (only used to calculate the extent; does not change where the buffer points to) 
-  * [out] `extent`: the extent of the datatype (represents the distance between the lowest and highest points of the datatype which can be larger than the size of the datatype, if the layout is non-contiguous)
+  * [in] `type`: The datatype whose extent is being requested
+  * [out] `lb`: The lower bound of the datatype (only used to calculate the extent; does not change where the buffer points to) 
+  * [out] `extent`: The extent of the datatype (represents the distance between the lowest and highest points of the datatype which can be larger than the size of the datatype if the layout is non-contiguous)
 * Returned values
   * On success, `YAKSA_SUCCESS` is returned.
   * On error, a non-zero error code is returned.
