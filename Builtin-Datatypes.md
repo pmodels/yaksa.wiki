@@ -50,7 +50,7 @@
 * `YAKSA_TYPE__UINTPTR_T`
 * `YAKSA_TYPE__PTRDIFF_T`
 
-## Floating-point Types
+## Floating-Point Types
 * `YAKSA_TYPE__FLOAT`
 * `YAKSA_TYPE__DOUBLE`
 * `YAKSA_TYPE__LONG_DOUBLE`
