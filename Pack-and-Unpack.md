@@ -32,7 +32,7 @@ int yaksa_ipack(const void      * inbuf,
 
 * Pack the data represented by (incount, type) tuple into a contiguous buffer
 * Parameters
-  * [in] `inbuf`: I nput buffer from which data is being packed
+  * [in] `inbuf`: Input buffer from which data is being packed
   * [in] `incount`: Number of elements of the datatype representing the layout
   * [in] `type`: Datatype representing the layout
   * [in] `inoffset`: Number of bytes to skip from the layout represented by the (incount, type) tuple
