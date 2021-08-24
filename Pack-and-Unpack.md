@@ -25,7 +25,7 @@ int yaksa_ipack(const void      * inbuf,
                 void            * outbuf,
                 uintptr_t         max_pack_bytes,
                 uintptr_t       * actual_pack_bytes,
-                yaksa_into_t      info,
+                yaksa_info_t      info,
                 yaksa_op_t        op,
                 yaksa_request_t * request)
 ```
