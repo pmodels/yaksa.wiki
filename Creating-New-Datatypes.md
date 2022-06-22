@@ -29,8 +29,8 @@ int yaksa_type_create_contig(intptr_t       count,
 
 * Creates a contig layout.
 * Parameters
-  * [in] `count`: Number of elements of the old type
-  * [in] `oldtype`: Base datatype forming each element in the contig
+  * [in]  `count`: Number of elements of the old type
+  * [in]  `oldtype`: Base datatype forming each element in the contig
   * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
@@ -84,7 +84,7 @@ int yaksa_type_create_dup(yaksa_type_t   oldtype,
 
 * Create a copy of the old datatype
 * Parameters
-  * [in] `oldtype`: Base datatype being dup'ed
+  * [in]  `oldtype`: Base datatype being dup'ed
   * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
@@ -95,9 +95,9 @@ int yaksa_type_create_dup(yaksa_type_t   oldtype,
 
 ## yaksa_type_create_vector()
 ```c
-int yaksa_type_create_vector(int            count,
-                             int            blocklength,
-                             int            stride,
+int yaksa_type_create_vector(intptr_t       count,
+                             intptr_t       blocklength,
+                             intptr_t       stride,
                              yaksa_type_t   oldtype,
                              yaksa_info_t   info,
                              yaksa_type_t * newtype)
@@ -105,10 +105,10 @@ int yaksa_type_create_vector(int            count,
 
 * Create a vector layout
 * Parameters
-  * [in] `count`: Number of blocks in the vector
-  * [in] `blocklength`: Length of each block
-  * [in] `stride`: Increment from the start of one block to another (represented in terms of the count of `oldtype`)
-  * [in] `oldtype`: Base datatype forming each element in new type
+  * [in]  `count`: Number of blocks in the vector
+  * [in]  `blocklength`: Length of each block
+  * [in]  `stride`: Increment from the start of one block to another (represented in terms of the count of `oldtype`)
+  * [in]  `oldtype`: Base datatype forming each element in new type
   * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
@@ -167,8 +167,8 @@ The created `vector` layout contains 8 blocks, each made of 1 signed integer and
 
 ## yaksa_type_create_hvector()
 ```c
-int yaksa_type_create_hvector(int            count,
-                              int            blocklength,
+int yaksa_type_create_hvector(intptr_t       count,
+                              intptr_t       blocklength,
                               intptr_t       stride, 
                               yaksa_type_t   oldtype,
                               yaksa_info_t   info,
@@ -176,11 +176,11 @@ int yaksa_type_create_hvector(int            count,
 ```
 * Create a hvector layout
 * Parameters
-  * [in] `count`: Number of blocks in the vector
-  * [in] `blocklength`: Length of each block
-  * [in] `stride`: Increment from the start of one block to another (represented in bytes)
-  * [in] `oldtype`: Base datatype forming each element in new type
-  * [in] `info`: Info hint to apply
+  * [in]  `count`: Number of blocks in the vector
+  * [in]  `blocklength`: Length of each block
+  * [in]  `stride`: Increment from the start of one block to another (represented in bytes)
+  * [in]  `oldtype`: Base datatype forming each element in new type
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
@@ -241,20 +241,20 @@ A more useful example of hvector use case is shown at the end of this document t
 
 ## yaksa_type_create_indexed_block()
 ```c
-int yaksa_type_create_indexed_block(int            count,
-                                    int            blocklength, 
-                                    const int    * array_of_displacements,
-                                    yaksa_type_t   oldtype,
-                                    yaksa_info_t   info,
-                                    yaksa_type_t * newtype)
+int yaksa_type_create_indexed_block(intptr_t         count,
+                                    intptr_t         blocklength, 
+                                    const intptr_t * array_of_displacements,
+                                    yaksa_type_t     oldtype,
+                                    yaksa_info_t     info,
+                                    yaksa_type_t   * newtype)
 ```
 
 * Create a block-indexed layout
 * Parameters
-  * [in] `count`: Number of blocks in the new type
-  * [in] `blocklength`: Length of each block
-  * [in] `array_of_displacements`: Starting offset to each block (represented in terms of the count of `oldtype`)
-  * [in] `oldtype`: Base datatype forming each element in the new type
+  * [in]  `count`: Number of blocks in the new type
+  * [in]  `blocklength`: Length of each block
+  * [in]  `array_of_displacements`: Starting offset to each block (represented in terms of the count of `oldtype`)
+  * [in]  `oldtype`: Base datatype forming each element in the new type
   * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
@@ -317,8 +317,8 @@ The `indx_block` layout covers the following elements in `input_matrix`:
 
 ## yaksa_type_create_hindexed_block()
 ```c
-int yaksa_type_create_hindexed_block(int              count,
-                                     int              blocklength, 
+int yaksa_type_create_hindexed_block(intptr_t              count,
+                                     intptr_t              blocklength, 
                                      const intptr_t * array_of_displacements, 
                                      yaksa_type_t     oldtype,
                                      yaksa_info_t     info,
@@ -326,10 +326,10 @@ int yaksa_type_create_hindexed_block(int              count,
 ```
 * Create a block-hindexed layout
 * Parameters
-  * [in] `count`: Number of blocks in the new type
-  * [in] `blocklength`: Length of each block
-  * [in] `array_of_displacements`: Starting offset to each block (represented in bytes)
-  * [in] `oldtype`: Base datatype forming each element in the new type
+  * [in]  `count`: Number of blocks in the new type
+  * [in]  `blocklength`: Length of each block
+  * [in]  `array_of_displacements`: Starting offset to each block (represented in bytes)
+  * [in]  `oldtype`: Base datatype forming each element in the new type
   * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
@@ -392,21 +392,21 @@ The following example shows the layout when it is applied to the beginning of `i
 
 ## yaksa_type_create_indexed()
 ```c
-int yaksa_type_create_indexed(int            count,
-                              const int      array_of_blocklengths, 
-                              const int    * array_of_displacements,
-                              yaksa_type_t   oldtype,
-                              yaksa_info_t   info,
-                              yaksa_type_t * newtype)
+int yaksa_type_create_indexed(intptr_t         count,
+                              const intptr_t * array_of_blocklengths, 
+                              const intptr_t * array_of_displacements,
+                              yaksa_type_t     oldtype,
+                              yaksa_info_t     info,
+                              yaksa_type_t   * newtype)
 ```
 
 * Create an indexed layout
 * Parameters
-  * [in] `count`: Number of blocks in the new type
-  * [in] `array_of_blocklengths`: Array of lengths of each block
-  * [in] `array_of_displacements`: Starting offset to each block (represented in terms of the count of `oldtype`)
-  * [in] `oldtype`: Base datatype forming each element in the new type
-  * [in] `info`: Info hint to apply
+  * [in]  `count`: Number of blocks in the new type
+  * [in]  `array_of_blocklengths`: Array of lengths of each block
+  * [in]  `array_of_displacements`: Starting offset to each block (represented in terms of the count of `oldtype`)
+  * [in]  `oldtype`: Base datatype forming each element in the new type
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
@@ -432,7 +432,7 @@ int main()
        48, 49, 50, 51, 52, 53, 54, 55,
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t indexed;
-    int array_of_blocklengths[7] = {
+    intptr_t array_of_blocklengths[7] = {
         1,
         2, 2, 
         4, 4, 4, 4};
@@ -475,8 +475,8 @@ The same layout can also be obtained using `yaksa_type_create_hindexed()` by exp
 
 ## yaksa_type_create_hindexed()
 ```c
-int yaksa_type_create_hindexed(int              count,
-                               const int        array_of_blocklengths, 
+int yaksa_type_create_hindexed(intptr_t         count,
+                               const intptr_t * array_of_blocklengths, 
                                const intptr_t * array_of_displacements, 
                                yaksa_type_t     oldtype,
                                yaksa_info_t     info,
@@ -485,11 +485,11 @@ int yaksa_type_create_hindexed(int              count,
 
 * Create an hindexed layout
 * Parameters
-  * [in] `count`: Number of blocks in the new type
-  * [in] `array_of_blocklengths`: Array of lengths of each block
-  * [in] `array_of_displacements`: Starting offset to each block (represented in bytes)
-  * [in] `oldtype`: Base datatype forming each element in the new type
-  * [in] `info`: Info hint to apply
+  * [in]  `count`: Number of blocks in the new type
+  * [in]  `array_of_blocklengths`: Array of lengths of each block
+  * [in]  `array_of_displacements`: Starting offset to each block (represented in bytes)
+  * [in]  `oldtype`: Base datatype forming each element in the new type
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
@@ -515,7 +515,7 @@ int main()
        48, 49, 50, 51, 52, 53, 54, 55,
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t hindexed;
-    int array_of_blocklengths[7] = {
+    intptr_t array_of_blocklengths[7] = {
         1,
         2, 2, 
         4, 4, 4, 4};
@@ -556,8 +556,8 @@ The following example shows the layout when it is applied to the beginning of `i
 
 ## yaksa_type_create_struct()
 ```c
-int yaksa_type_create_struct(int                  count,
-                             const int          * array_of_blocklengths, 
+int yaksa_type_create_struct(intptr_t             count,
+                             const intptr_t     * array_of_blocklengths, 
                              const intptr_t     * array_of_displacements, 
                              const yaksa_type_t * array_of_types,
                              yaksa_info_t         info,
@@ -566,11 +566,11 @@ int yaksa_type_create_struct(int                  count,
 
 * Create a struct layout
 * Parameters
-  * [in] `count`: Number of blocks in the new type
-  * [in] `array_of_blocklengths`: Array of lengths of each block
-  * [in] `array_of_displacements`: Starting offset to each block
-  * [in] `array_of_types`: Array of base datatypes forming each element in the new type
-  * [in] `info`: Info hint to apply
+  * [in]  `count`: Number of blocks in the new type
+  * [in]  `array_of_blocklengths`: Array of lengths of each block
+  * [in]  `array_of_displacements`: Starting offset to each block
+  * [in]  `array_of_types`: Array of base datatypes forming each element in the new type
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
@@ -592,7 +592,7 @@ int main()
         YAKSA_TYPE__INT, 
         YAKSA_TYPE__LONG, 
         YAKSA_TYPE__LONG_DOUBLE};
-    int array_of_blocklengths[4] = {
+    intptr_t array_of_blocklengths[4] = {
         6, 3, 2, 1};
     intptr_t array_of_displacements[4] = {
         0,
@@ -629,25 +629,25 @@ struct {
 
 ## yaksa_type_create_subarray()
 ```c
-int yaksa_type_create_subarray(int                     ndims,
-                               const int             * array_of_sizes, 
-                               const int             * array_of_subsizes, 
-                               const int             * array_of_starts,
-                               yaksa_subarray_order_e  order, 
-                               yaksa_type_t            oldtype,
-                               yaksa_info_t            info,
-                               yaksa_type_t          * newtype)
+int yaksa_type_create_subarray(intptr_t                 ndims,
+                               const intptr_t         * array_of_sizes, 
+                               const intptr_t         * array_of_subsizes, 
+                               const intptr_t         * array_of_starts,
+                               yaksa_subarray_order_e   order, 
+                               yaksa_type_t             oldtype,
+                               yaksa_info_t             info,
+                               yaksa_type_t           * newtype)
 ```
 
 * Create a subarray layout
 * Parameters
-  * [in] `ndims`: Number of dimensions in the array
-  * [in] `array_of_sizes`: Dimension sizes of the entire array
-  * [in] `array_of_subsizes`: Dimension sizes of the subarray
-  * [in] `array_of_starts`: Start location ("corner representing the start") of the subarray
-  * [in] `order`: Data layout order (C or Fortran)
-  * [in] `oldtype`: Base datatype forming each element of the new type
-  * [in] `info`: Info hint to apply
+  * [in]  `ndims`: Number of dimensions in the array
+  * [in]  `array_of_sizes`: Dimension sizes of the entire array
+  * [in]  `array_of_subsizes`: Dimension sizes of the subarray
+  * [in]  `array_of_starts`: Start location ("corner representing the start") of the subarray
+  * [in]  `order`: Data layout order (C or Fortran)
+  * [in]  `oldtype`: Base datatype forming each element of the new type
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
@@ -673,10 +673,10 @@ int main()
        48, 49, 50, 51, 52, 53, 54, 55,
        56, 57, 58, 59, 60, 61, 62, 63};
     yaksa_type_t subarray;
-    int ndims = 2;
-    int array_of_sizes[2] = {8, 8};
-    int array_of_subsizes[2] = {4, 4};
-    int array_of_starts[2] = {4, 4};
+    intptr_t ndims = 2;
+    intptr_t array_of_sizes[2] = {8, 8};
+    intptr_t array_of_subsizes[2] = {4, 4};
+    intptr_t array_of_starts[2] = {4, 4};
     yaksa_subarray_order_e order = YAKSA_SUBARRAY_ORDER__C;
 
     yaksa_init(YAKSA_INIT_ATTR__DEFAULT); /* before any yaksa API is called the
@@ -716,17 +716,17 @@ The layout show above can also be obtained using `yaksa_type_create_hindexed_blo
 ```c
 int yaksa_type_create_resized(yaksa_type_t   oldtype,
                               intptr_t       lb,
-                              uintptr_t      extent,
+                              intptr_t       extent,
                               yaksa_info_t   info,
                               yaksa_type_t * newtype)
 ```
 
 * Create a resized layout with updated lower bound and extent
 * Parameters
-  * [in] `oldtype`: Base datatype forming each element in new type
-  * [in] `lb`: New lower bound to use
-  * [in] `extent`: New extent to use
-  * [in] `info`: Info hint to apply
+  * [in]  `oldtype`: Base datatype forming each element in new type
+  * [in]  `lb`: New lower bound to use
+  * [in]  `extent`: New extent to use
+  * [in]  `info`: Info hint to apply
   * [out] `newtype`: Final generated type
 * Return values
   * On success, `YAKSA_SUCCESS` is returned.
